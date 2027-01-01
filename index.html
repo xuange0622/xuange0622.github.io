@@ -4,19 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ATELIER 3D | 多引擎 AI 虛擬試衣間</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-deep: #090b10;
-      --glass-bg: rgba(18, 22, 32, 0.76);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --accent: #3b82f6;
-      --accent-indigo: #6366f1;
+      --glass-bg: rgba(18, 22, 32, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -43,8 +39,7 @@
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.45); }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.32); border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
 
     input[type="range"].studio-slider {
       -webkit-appearance: none;
@@ -67,10 +62,6 @@
       border: 2px solid #eff6ff;
       box-shadow: 0 0 10px rgba(59, 130, 246, 0.65);
       cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
     }
 
     .stage-grid {
@@ -114,7 +105,6 @@
   <header class="sticky top-0 z-30 glass-panel border-b border-white/10 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
     <div class="flex items-center gap-3 min-w-0">
       <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/25 shrink-0">
-        <!-- Inline SVG Logo -->
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2L2 7l10 5 10-5-10-5z"/>
           <path d="M2 17l10 5 10-5"/>
@@ -123,109 +113,113 @@
       </div>
       <div class="min-w-0">
         <h1 class="text-sm sm:text-base font-bold tracking-wide text-white truncate">ATELIER 3D | 多引擎 AI 虛擬試衣間</h1>
-        <p class="text-[10px] sm:text-[11px] text-slate-400 truncate">38 套穿搭 • 64 色調色盤 • Gemini / OpenAI / 本機 AI</p>
+        <p id="header-subtitle" class="text-[10px] sm:text-[11px] text-slate-400 truncate">122 套穿搭 • 球面 360° 俯仰視角 • 64 色調色盤</p>
       </div>
     </div>
 
-    <div class="flex items-center gap-2 shrink-0">
-      <!-- 多引擎狀態按鈕 -->
-      <button id="btn-open-engine-modal" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-100 flex items-center gap-2 transition">
-        <span>🔑 AI 引擎設定</span>
-        <span class="hidden sm:inline-flex items-center gap-1.5 pl-2 border-l border-white/15">
-          <span id="nav-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-          <span id="nav-status-label" class="text-[11px] text-slate-300">離線 Canvas</span>
-        </span>
-        <span id="nav-status-dot-mobile" class="sm:hidden w-2 h-2 rounded-full bg-slate-400"></span>
-      </button>
-    </div>
+    <button id="btn-open-engine-modal" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-100 flex items-center gap-2 transition shrink-0">
+      <span>AI 引擎設定</span>
+      <span class="hidden sm:inline-flex items-center gap-1.5 pl-2 border-l border-white/15">
+        <span id="nav-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="nav-status-label" class="text-[11px] text-slate-300">離線 Canvas</span>
+      </span>
+      <span id="nav-status-dot-mobile" class="sm:hidden w-2 h-2 rounded-full bg-slate-400"></span>
+    </button>
   </header>
 
   <!-- 主版面 -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
 
-    <!-- 左側／上方：360° 視覺舞台 -->
+    <!-- 左側：球面 360° 視覺舞台 -->
     <section class="lg:col-span-5 glass-panel rounded-2xl overflow-hidden shadow-2xl lg:sticky lg:top-20">
-      <!-- 狀態與切換提示橫幅 -->
       <div id="fallback-banner" class="px-3.5 py-2 bg-slate-900/75 border-b border-white/10 flex items-center justify-between gap-2 text-[11px] text-slate-300">
-        <span id="fallback-banner-text" class="truncate">
-          目前使用離線 Canvas 攝影棚預覽 — 點擊「AI 引擎設定」可切換雲端或本機 AI
-        </span>
+        <span id="fallback-banner-text" class="truncate">目前使用離線 Canvas 攝影棚預覽</span>
         <button id="btn-banner-open-settings" type="button" class="shrink-0 text-blue-300 hover:text-white underline font-semibold">設定引擎</button>
       </div>
 
-      <!-- 攝影棚預覽區 -->
-      <div id="stage-viewport" class="relative w-full aspect-[3/4] max-h-[540px] stage-grid bg-[#080a0f] flex items-center justify-center overflow-hidden select-none touch-pan-y">
-        <img id="stage-image" alt="虛擬試衣預覽影像" class="w-full h-full object-contain transition-opacity duration-200" />
+      <div id="stage-viewport" class="relative w-full aspect-[3/4] max-h-[540px] stage-grid bg-[#080a0f] flex items-center justify-center overflow-hidden select-none touch-none cursor-grab active:cursor-grabbing">
+        <img id="stage-image" alt="虛擬試衣預覽影像" class="w-full h-full object-contain transition-opacity duration-200 pointer-events-none" />
 
-        <!-- 左上角即時資訊徽章 -->
-        <div class="absolute top-3 left-3 flex flex-col gap-1.5 max-w-[72%] pointer-events-none">
+        <div class="absolute top-3 left-3 flex flex-col gap-1.5 max-w-[70%] pointer-events-none">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span id="hud-engine-badge" class="px-2 py-0.5 rounded-md bg-slate-900/80 backdrop-blur border border-white/15 text-[10px] font-bold text-slate-200">
-              Canvas 預覽
-            </span>
-            <span id="hud-stats" class="px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur border border-white/15 text-[10px] font-mono text-slate-100">
-              168 cm · C Cup · 84/62/92
-            </span>
+            <span id="hud-engine-badge" class="px-2 py-0.5 rounded-md bg-slate-900/80 backdrop-blur border border-white/15 text-[10px] font-bold text-slate-200">Canvas 預覽</span>
+            <span id="hud-stats" class="px-2 py-0.5 rounded-md bg-slate-950/75 backdrop-blur border border-white/15 text-[10px] font-mono text-slate-100">168 cm · C Cup · 84/62/92</span>
           </div>
           <div id="hud-outfit" class="px-2.5 py-1 rounded-lg bg-blue-950/80 backdrop-blur border border-blue-400/40 text-[11px] font-semibold text-blue-100 flex items-center gap-2 w-fit max-w-full">
             <span id="hud-color-dot" class="w-2.5 h-2.5 rounded-full border border-white/70 shrink-0" style="background:#d6ccc2"></span>
-            <span id="hud-outfit-text" class="truncate">細肩帶小背心搭配瑜伽褲 · 預設原色</span>
+            <span id="hud-outfit-text" class="truncate">交叉美背高腰瑜珈套裝 · 預設原色</span>
           </div>
         </div>
 
-        <!-- 右側角度快捷鍵 -->
-        <div class="absolute top-3 right-3 flex flex-col gap-1.5 z-10">
-          <button type="button" data-angle="front" class="angle-btn chip-active px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">正面</button>
-          <button type="button" data-angle="three_quarter" class="angle-btn px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">3/4</button>
-          <button type="button" data-angle="side" class="angle-btn px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">側面</button>
-          <button type="button" data-angle="back" class="angle-btn px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">背面</button>
+        <!-- 快速視角按鈕列 -->
+        <div class="absolute top-3 right-3 flex flex-col gap-1 z-10">
+          <button type="button" data-yaw="0" data-pitch="0" class="quick-view-btn chip-active px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">正面</button>
+          <button type="button" data-yaw="45" data-pitch="0" class="quick-view-btn px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">3/4</button>
+          <button type="button" data-yaw="90" data-pitch="0" class="quick-view-btn px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">側面</button>
+          <button type="button" data-yaw="180" data-pitch="0" class="quick-view-btn px-2.5 py-1 rounded-lg bg-slate-950/85 border border-white/15 text-[11px] font-semibold text-slate-200 backdrop-blur transition">背面</button>
+          <button type="button" id="btn-pitch-up" class="px-2.5 py-1 rounded-lg bg-indigo-950/85 hover:bg-indigo-800/85 border border-indigo-400/35 text-[11px] font-semibold text-indigo-100 backdrop-blur transition">仰角 (+)</button>
+          <button type="button" id="btn-pitch-down" class="px-2.5 py-1 rounded-lg bg-indigo-950/85 hover:bg-indigo-800/85 border border-indigo-400/35 text-[11px] font-semibold text-indigo-100 backdrop-blur transition">俯角 (-)</button>
+          <button type="button" id="btn-camera-reset" class="px-2.5 py-1 rounded-lg bg-slate-900/85 hover:bg-slate-800 border border-white/20 text-[11px] font-semibold text-amber-200 backdrop-blur transition">重設</button>
         </div>
 
-        <!-- 載入中遮罩 -->
-        <div id="loading-overlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm hidden flex-col items-center justify-center gap-3 z-20 px-4 text-center">
+        <!-- 載入遮罩（關閉時必定 hidden + pointer-events-none） -->
+        <div id="loading-overlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm hidden pointer-events-none flex-col items-center justify-center gap-3 z-20 px-4 text-center">
           <div class="w-10 h-10 rounded-full border-4 border-blue-500/25 border-t-blue-500 animate-spin"></div>
           <div id="loading-text" class="text-sm font-semibold text-white">正在生成寫實穿搭照...</div>
           <div class="text-[11px] text-slate-400">若端點未設定或連線失敗，將自動切換為離線 Canvas 預覽</div>
         </div>
 
-        <!-- 底部拖曳提示 -->
-        <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur border border-white/10 text-[10px] text-slate-300 pointer-events-none whitespace-nowrap">
-          ↔ 左右拖曳圖片或拉動下方滑桿旋轉角度
+        <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur border border-white/10 text-[10px] text-slate-300 pointer-events-none whitespace-nowrap">
+          拖曳畫面可同時轉向（左右 360° / 上下俯仰）
         </div>
       </div>
 
-      <!-- 360° 旋轉控制與操作按鈕 -->
       <div class="p-3.5 bg-slate-950/50 border-t border-white/10 space-y-3">
+        <!-- 水平方位角 0° - 360° -->
         <div class="space-y-1">
           <div class="flex items-center justify-between text-[11px]">
-            <span class="font-semibold text-slate-200">🔄 360° 滑動旋轉</span>
-            <span id="turntable-label" class="font-mono text-blue-300 font-semibold">正面 (0°)</span>
+            <span class="font-semibold text-slate-200">水平方位角 (Yaw 0°–360°)</span>
+            <span id="yaw-label" class="font-mono text-blue-300 font-semibold">正面 · 0°</span>
           </div>
-          <input id="turntable-slider" type="range" class="studio-slider" min="0" max="170" step="1" value="0" aria-label="360度滑動旋轉" />
+          <input id="yaw-slider" type="range" class="studio-slider" min="0" max="360" step="1" value="0" aria-label="水平方位角滑桿" />
           <div class="flex justify-between text-[10px] text-slate-500 font-mono">
             <span>正面 0°</span>
             <span>3/4 45°</span>
             <span>側面 90°</span>
-            <span>背面 170°</span>
+            <span>背面 180°</span>
+            <span>360°</span>
+          </div>
+        </div>
+
+        <!-- 垂直俯仰角 -35° ~ +35° -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-semibold text-slate-200">垂直俯仰角 (Pitch -35° ~ +35°)</span>
+            <span id="pitch-label" class="font-mono text-indigo-300 font-semibold">平視 · 0°</span>
+          </div>
+          <input id="pitch-slider" type="range" class="studio-slider" min="-35" max="35" step="1" value="0" aria-label="垂直俯仰角滑桿" />
+          <div class="flex justify-between text-[10px] text-slate-500 font-mono">
+            <span>俯角 -35°</span>
+            <span>平視 0°</span>
+            <span>仰角 +35°</span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button id="btn-generate-single" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 hover:brightness-110 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-lg shadow-blue-600/25 transition">
-            ✨ 生成寫實穿搭照
+            生成寫實穿搭照
           </button>
           <button id="btn-generate-360" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/25 transition">
-            🔄 生成 360° 四角度連拍
+            生成 360° 四角度連拍
           </button>
           <button id="btn-compare-ref" type="button" class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition">
-            👁️ 對比參考圖 / 切換預覽
+            對比參考圖 / 切換預覽
           </button>
           <button id="btn-export" type="button" class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-200 transition">
-            📥 下載 PNG
+            下載 PNG
           </button>
         </div>
 
-        <!-- 歷史紀錄縮圖列 -->
         <div class="flex items-center gap-2 pt-1 border-t border-white/5">
           <span class="text-[11px] text-slate-400 shrink-0">歷史：</span>
           <div id="history-strip" class="flex items-center gap-2 overflow-x-auto pb-1 flex-1 min-h-[54px]"></div>
@@ -233,33 +227,35 @@
       </div>
     </section>
 
-    <!-- 右側／下方：衣櫃 / 身材參數 / 臉部照片 -->
+    <!-- 右側：衣櫃 / 身材參數 / 臉部照片 -->
     <section class="lg:col-span-7 space-y-3">
       <nav class="grid grid-cols-3 gap-2">
         <button type="button" data-tab="wardrobe" class="tab-btn tab-active py-2.5 px-2 rounded-xl glass-panel text-xs sm:text-sm font-bold text-slate-300 transition">
-          👗 衣櫃 (38套)
+          衣櫃 (122套)
         </button>
         <button type="button" data-tab="body" class="tab-btn py-2.5 px-2 rounded-xl glass-panel text-xs sm:text-sm font-bold text-slate-300 transition">
-          📐 身材參數
+          身材參數
         </button>
         <button type="button" data-tab="face" class="tab-btn py-2.5 px-2 rounded-xl glass-panel text-xs sm:text-sm font-bold text-slate-300 transition">
-          🙂 臉部照片
+          臉部照片
         </button>
       </nav>
 
       <div class="glass-panel rounded-2xl p-3.5 sm:p-4 shadow-xl">
-
-        <!-- TAB 1: 衣櫃 (38套) + 64色調色盤 -->
+        <!-- TAB 1: 衣櫃 + 64色調色盤 -->
         <div id="tab-wardrobe" class="tab-pane space-y-3.5">
-          <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div id="category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 flex-1"></div>
+            <input id="outfit-search-input" type="search" placeholder="搜尋服裝名稱、代號或分類..." aria-label="搜尋服裝" class="w-full sm:w-52 shrink-0 bg-slate-900/90 border border-white/15 focus:border-blue-500 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-100 placeholder-slate-500 outline-none" />
+          </div>
 
-          <!-- 64 色調色盤矩陣 -->
-          <div class="bg-slate-950/55 p-3 rounded-xl border border-white/10 space-y-2.5">
+          <div id="color-palette-box" class="bg-slate-950/55 p-3 rounded-xl border border-white/10 space-y-2.5 transition">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
                 <span id="active-color-dot" class="w-4 h-4 rounded-full border border-white/70 shrink-0" style="background:#d6ccc2"></span>
                 <span id="active-color-name" class="text-xs font-semibold text-white truncate">預設原色</span>
                 <span id="active-color-hex" class="text-[10px] font-mono text-slate-400 shrink-0">AUTO</span>
+                <span id="school-lock-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-bold text-amber-200 shrink-0">校服官方配色已鎖定</span>
               </div>
               <input id="color-search-input" type="search" placeholder="搜尋中文色名或 HEX..." aria-label="搜尋服裝顏色" class="w-44 bg-slate-900/90 border border-white/15 focus:border-blue-500 rounded-lg px-2.5 py-1 text-[11px] text-slate-100 placeholder-slate-500 outline-none" />
             </div>
@@ -267,7 +263,6 @@
             <div id="color-swatches" role="listbox" aria-label="64色服裝調色盤" class="grid grid-cols-8 sm:grid-cols-11 gap-1.5 max-h-48 overflow-y-auto pr-0.5"></div>
           </div>
 
-          <!-- 38 套服裝卡片網格 -->
           <div id="outfit-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[540px] overflow-y-auto pr-0.5"></div>
         </div>
 
@@ -327,11 +322,6 @@
         <div id="tab-face" class="tab-pane hidden space-y-4">
           <input id="face-file-input" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
           <div id="face-dropzone" class="w-full py-7 px-4 rounded-2xl border-2 border-dashed border-white/20 hover:border-blue-400 bg-slate-900/50 hover:bg-blue-500/10 flex flex-col items-center justify-center gap-1.5 cursor-pointer transition">
-            <svg class="w-8 h-8 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
-            </svg>
             <span class="text-sm font-bold text-white">拖曳或點擊上傳臉部照片 (PNG / JPG)</span>
             <span class="text-[11px] text-slate-400">照片僅保留在您的瀏覽器中，上傳後自動開啟裁切視窗</span>
           </div>
@@ -339,42 +329,53 @@
           <div class="bg-slate-950/55 p-4 rounded-xl border border-white/10 flex flex-col items-center gap-3">
             <div class="w-full flex items-center justify-between text-xs">
               <span class="font-semibold text-slate-300">五官對齊預覽</span>
-              <button id="btn-remove-face" type="button" class="hidden text-rose-400 hover:text-rose-300 font-semibold">移除照片</button>
+              <div class="flex items-center gap-3">
+                <label class="flex items-center gap-1.5 text-emerald-300 cursor-pointer">
+                  <input id="chk-lock-face" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-emerald-500" />
+                  <span>鎖定同一張臉</span>
+                </label>
+                <button id="btn-remove-face" type="button" class="hidden text-rose-400 hover:text-rose-300 font-semibold">移除照片</button>
+              </div>
             </div>
             <div class="relative w-36 h-44 rounded-xl overflow-hidden bg-slate-950 border border-white/15 flex items-center justify-center">
               <canvas id="face-preview-canvas" width="180" height="220" class="w-full h-full block"></canvas>
             </div>
+            <div id="face-lock-status" class="text-[10px] font-mono text-slate-400">尚未鎖定臉部 ID（上傳裁切後自動產生）</div>
             <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
               <input id="chk-align-grid" type="checkbox" checked class="rounded border-slate-600 bg-slate-900 text-blue-500" />
               <span>顯示五官對齊輔助線</span>
             </label>
           </div>
         </div>
-
       </div>
     </section>
   </main>
 
   <!-- 多引擎 AI 連線與設定 Modal -->
-  <div id="engine-modal" class="fixed inset-0 z-50 hidden bg-black/78 backdrop-blur-md items-center justify-center p-3 sm:p-4">
+  <div id="engine-modal" class="fixed inset-0 z-50 hidden pointer-events-none bg-black/78 backdrop-blur-md items-center justify-center p-3 sm:p-4">
     <div class="w-full max-w-xl glass-panel rounded-2xl overflow-hidden shadow-2xl border border-white/15 flex flex-col max-h-[92vh]">
       <div class="px-5 py-3.5 bg-white/5 border-b border-white/10 flex items-center justify-between shrink-0">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">🔑 AI 引擎連線與設定</h2>
+          <h2 class="text-sm sm:text-base font-bold text-white">AI 引擎連線與設定</h2>
           <p class="text-[11px] text-slate-400">所有金鑰與端點僅儲存於本機 localStorage，不會寫死或上傳至 GitHub</p>
         </div>
         <button id="btn-engine-modal-close" type="button" class="text-slate-400 hover:text-white text-2xl leading-none px-1">&times;</button>
       </div>
 
       <div class="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
-        <!-- 啟用中的引擎選擇 -->
         <div class="space-y-1.5">
           <div class="text-xs font-bold text-slate-200">目前啟用的生成引擎</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="active-provider" value="gemini_preview" class="sr-only peer" />
+              <div class="py-2 px-2 rounded-xl border border-white/15 bg-slate-950/60 text-center text-[11px] font-semibold text-slate-300 peer-checked:border-violet-400 peer-checked:bg-violet-500/20 peer-checked:text-violet-200 transition">
+                Gemini 內建預覽 (免金鑰)
+              </div>
+            </label>
             <label class="cursor-pointer">
               <input type="radio" name="active-provider" value="gemini" class="sr-only peer" />
               <div class="py-2 px-2 rounded-xl border border-white/15 bg-slate-950/60 text-center text-[11px] font-semibold text-slate-300 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-200 transition">
-                Google Gemini
+                Google Gemini (自備 Key)
               </div>
             </label>
             <label class="cursor-pointer">
@@ -389,42 +390,33 @@
                 本機電腦 AI
               </div>
             </label>
-            <label class="cursor-pointer">
+            <label class="cursor-pointer col-span-2">
               <input type="radio" name="active-provider" value="canvas" class="sr-only peer" />
               <div class="py-2 px-2 rounded-xl border border-white/15 bg-slate-950/60 text-center text-[11px] font-semibold text-slate-300 peer-checked:border-blue-400 peer-checked:bg-blue-500/20 peer-checked:text-blue-200 transition">
-                離線 Canvas
+                離線本地 Canvas 預覽 (零費用・秒出圖)
               </div>
             </label>
           </div>
+          <div class="mt-2 rounded-xl bg-blue-500/10 border border-blue-400/25 p-2.5 text-[11px] text-slate-200 leading-relaxed space-y-1">
+            <div><strong>在 Gemini 預覽框內：</strong>選擇『Gemini 內建預覽』即可免金鑰直接生圖。</div>
+            <div><strong>在 GitHub Pages 網站上：</strong>外部環境無法使用 Gemini 預覽的內建通道，請改用『離線 Canvas』或填入自己的 API Key。</div>
+          </div>
         </div>
 
-        <!-- 三大引擎設定分頁 -->
         <div class="grid grid-cols-3 gap-1.5">
           <button type="button" data-mtab="gemini" class="mtab-btn modal-tab-active py-2 px-2 rounded-lg border border-white/15 bg-slate-950/50 text-xs font-semibold text-slate-300 transition">Gemini</button>
           <button type="button" data-mtab="openai" class="mtab-btn py-2 px-2 rounded-lg border border-white/15 bg-slate-950/50 text-xs font-semibold text-slate-300 transition">OpenAI</button>
           <button type="button" data-mtab="local" class="mtab-btn py-2 px-2 rounded-lg border border-white/15 bg-slate-950/50 text-xs font-semibold text-slate-300 transition">本機 AI</button>
         </div>
 
-        <!-- 分頁 1: Google Gemini -->
         <div id="mtab-gemini" class="mtab-pane space-y-3 bg-slate-950/55 border border-white/10 rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-300 leading-relaxed space-y-1">
-            <div class="font-bold text-blue-300">3 步驟取得 Gemini API Key：</div>
-            <ol class="list-decimal list-inside space-y-0.5 text-slate-300">
-              <li>前往 Google AI Studio (<a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer" class="text-blue-400 underline">aistudio.google.com</a>) 登入帳號</li>
-              <li>點選左側「<strong>Get API key</strong>」→「<strong>Create API key</strong>」並複製</li>
-              <li>貼到下方輸入框並按「儲存設定」</li>
-            </ol>
-          </div>
-
           <div class="space-y-1">
             <label for="input-gemini-key" class="block text-xs font-semibold text-slate-200">Gemini API Key</label>
             <div class="relative flex items-center">
-              <input id="input-gemini-key" type="password" placeholder="貼上 AIza... 開頭的 API 金鑰" autocomplete="off"
-                class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl pl-3 pr-14 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
+              <input id="input-gemini-key" type="password" placeholder="貼上 AIza... 開頭的 API 金鑰" autocomplete="off" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl pl-3 pr-14 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
               <button type="button" data-toggle-pwd="input-gemini-key" class="pwd-toggle absolute right-2 text-[11px] text-slate-400 hover:text-white px-2 py-1">顯示</button>
             </div>
           </div>
-
           <div class="space-y-1">
             <label for="select-gemini-model" class="block text-xs font-semibold text-slate-200">模型選擇</label>
             <select id="select-gemini-model" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white outline-none">
@@ -434,21 +426,14 @@
           </div>
         </div>
 
-        <!-- 分頁 2: OpenAI ChatGPT -->
         <div id="mtab-openai" class="mtab-pane hidden space-y-3 bg-slate-950/55 border border-white/10 rounded-xl p-3.5">
-          <div class="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-400/25 rounded-lg p-2.5 leading-relaxed">
-            <strong>提醒：</strong>OpenAI 圖像 API 在純瀏覽器直連時可能受 <strong>CORS 限制</strong>或需要有額度的帳戶；若只給自己使用且擔心金鑰外洩，建議於後台設定消費上限。
-          </div>
-
           <div class="space-y-1">
             <label for="input-openai-key" class="block text-xs font-semibold text-slate-200">OpenAI API Key</label>
             <div class="relative flex items-center">
-              <input id="input-openai-key" type="password" placeholder="貼上 sk-... 開頭的 API 金鑰" autocomplete="off"
-                class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl pl-3 pr-14 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
+              <input id="input-openai-key" type="password" placeholder="貼上 sk-... 開頭的 API 金鑰" autocomplete="off" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl pl-3 pr-14 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
               <button type="button" data-toggle-pwd="input-openai-key" class="pwd-toggle absolute right-2 text-[11px] text-slate-400 hover:text-white px-2 py-1">顯示</button>
             </div>
           </div>
-
           <div class="space-y-1">
             <label for="select-openai-model" class="block text-xs font-semibold text-slate-200">模型選擇</label>
             <select id="select-openai-model" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white outline-none">
@@ -458,69 +443,48 @@
           </div>
         </div>
 
-        <!-- 分頁 3: 本機電腦 AI -->
         <div id="mtab-local" class="mtab-pane hidden space-y-3 bg-slate-950/55 border border-white/10 rounded-xl p-3.5">
           <div class="space-y-1">
             <label for="select-local-protocol" class="block text-xs font-semibold text-slate-200">本地端通訊協定</label>
             <select id="select-local-protocol" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white outline-none">
-              <option value="sd_webui">Stable Diffusion WebUI (AUTOMATIC1111 / Forge) — /sdapi/v1/txt2img</option>
+              <option value="sd_webui">Stable Diffusion WebUI / Forge — /sdapi/v1/txt2img</option>
               <option value="openai_compat">OpenAI 相容本地端點 — /v1/images/generations</option>
             </select>
           </div>
-
           <div class="space-y-1">
             <label for="input-local-url" class="block text-xs font-semibold text-slate-200">本地端點網址 (Endpoint URL)</label>
-            <input id="input-local-url" type="url" placeholder="輸入你的本機伺服器網址（例如本機協定、主機與連接埠）" autocomplete="off"
-              class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
+            <input id="input-local-url" type="url" placeholder="輸入你的本機伺服器網址（例如協定、主機與埠號）" autocomplete="off" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div class="space-y-1">
               <label for="input-local-model" class="block text-xs font-semibold text-slate-200">模型名稱（選填）</label>
-              <input id="input-local-model" type="text" placeholder="留空使用伺服器預設" autocomplete="off"
-                class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
+              <input id="input-local-model" type="text" placeholder="留空使用伺服器預設" autocomplete="off" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
             </div>
             <div class="space-y-1">
               <label for="input-local-key" class="block text-xs font-semibold text-slate-200">本地 API Key（選填）</label>
               <div class="relative flex items-center">
-                <input id="input-local-key" type="password" placeholder="若端點有設密碼再填寫" autocomplete="off"
-                  class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl pl-3 pr-14 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
+                <input id="input-local-key" type="password" placeholder="若端點有設密碼再填寫" autocomplete="off" class="w-full bg-slate-900 border border-white/15 focus:border-blue-500 rounded-xl pl-3 pr-14 py-2 text-xs text-white placeholder-slate-500 outline-none font-mono" />
                 <button type="button" data-toggle-pwd="input-local-key" class="pwd-toggle absolute right-2 text-[11px] text-slate-400 hover:text-white px-2 py-1">顯示</button>
               </div>
             </div>
           </div>
-
-          <div class="text-[11px] text-amber-200 bg-amber-500/10 border border-amber-400/25 rounded-lg p-2.5 leading-relaxed space-y-1">
-            <div><strong>CORS 與 HTTPS 混合內容提示：</strong></div>
-            <ul class="list-disc list-inside space-y-0.5 text-slate-200">
-              <li>啟動 Stable Diffusion WebUI / Forge 時，需加上允許跨來源（CORS）與 API 的啟動參數。</li>
-              <li>若你是從 <strong>GitHub Pages (HTTPS)</strong> 開啟本網頁，瀏覽器預設會封鎖連線到未加密的 HTTP 本機網址；建議在本機直接打開 <code>index.html</code> 或使用反向代理 HTTPS 網址。</li>
-            </ul>
-          </div>
         </div>
 
-        <!-- 連線測試結果 -->
         <div id="test-result-box" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-medium border"></div>
       </div>
 
       <div class="px-5 py-3.5 bg-slate-950/70 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <button id="btn-clear-all-keys" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-xs font-semibold text-rose-300 transition">
-          清除全部金鑰
-        </button>
+        <button id="btn-clear-all-keys" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-xs font-semibold text-rose-300 transition">清除全部金鑰</button>
         <div class="flex items-center gap-2">
-          <button id="btn-test-connection" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-100 transition">
-            測試連線
-          </button>
-          <button id="btn-save-engine-settings" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 text-xs font-bold text-white shadow-lg shadow-blue-600/25 transition">
-            儲存設定
-          </button>
+          <button id="btn-test-connection" type="button" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-100 transition">測試連線</button>
+          <button id="btn-save-engine-settings" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 text-xs font-bold text-white shadow-lg shadow-blue-600/25 transition">儲存設定</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- 互動式照片裁切視窗 -->
-  <div id="crop-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+  <div id="crop-modal" class="fixed inset-0 z-50 hidden pointer-events-none bg-black/80 backdrop-blur-sm items-center justify-center p-4">
     <div class="w-full max-w-sm glass-panel rounded-2xl overflow-hidden shadow-2xl border border-white/15">
       <div class="px-4 py-3 bg-white/5 border-b border-white/10 flex items-center justify-between">
         <span class="text-sm font-bold text-white">裁切臉部照片</span>
@@ -551,9 +515,7 @@
 
   <script>
     /**
-     * ============================================================================
-     * 1. localStorage 鍵名與資料常數（零寫死金鑰、零寫死本地 IP）
-     * ============================================================================
+     * Global configuration helpers with try/catch and in-memory fallback.
      */
     const STORAGE_KEYS = {
       activeProvider: 'atelier_active_provider',
@@ -567,6 +529,135 @@
       localKey: 'atelier_local_api_key'
     };
 
+    const DEFAULT_CONFIG = Object.freeze({
+      provider: 'gemini_preview',
+      geminiKey: '',
+      geminiModel: 'gemini-3.1-flash-image',
+      openaiKey: '',
+      openaiModel: 'gpt-image-1',
+      localProtocol: 'sd_webui',
+      localUrl: '',
+      localModel: '',
+      localKey: ''
+    });
+
+    const memoryStorageFallback = {};
+
+    function safeReadStorage(key) {
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          const val = window.localStorage.getItem(key);
+          if (val !== null) return val;
+        }
+      } catch (_err) { /* fallback */ }
+      return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key) ? memoryStorageFallback[key] : null;
+    }
+
+    function safeWriteStorage(key, value) {
+      memoryStorageFallback[key] = String(value ?? '');
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(key, String(value ?? ''));
+          return true;
+        }
+      } catch (_err) { /* fallback */ }
+      return false;
+    }
+
+    function safeRemoveStorage(key) {
+      delete memoryStorageFallback[key];
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) {
+          window.localStorage.removeItem(key);
+        }
+      } catch (_err) { /* fallback */ }
+    }
+
+    function getConfig() {
+      try {
+        const rawProvider = (safeReadStorage(STORAGE_KEYS.activeProvider) || DEFAULT_CONFIG.provider).trim();
+        const normalizedProvider = rawProvider === 'preview' ? 'gemini_preview' : rawProvider;
+        return {
+          provider: normalizedProvider || DEFAULT_CONFIG.provider,
+          geminiKey: (safeReadStorage(STORAGE_KEYS.geminiKey) || DEFAULT_CONFIG.geminiKey).trim(),
+          geminiModel: (safeReadStorage(STORAGE_KEYS.geminiModel) || DEFAULT_CONFIG.geminiModel).trim(),
+          openaiKey: (safeReadStorage(STORAGE_KEYS.openaiKey) || DEFAULT_CONFIG.openaiKey).trim(),
+          openaiModel: (safeReadStorage(STORAGE_KEYS.openaiModel) || DEFAULT_CONFIG.openaiModel).trim(),
+          localProtocol: (safeReadStorage(STORAGE_KEYS.localProtocol) || DEFAULT_CONFIG.localProtocol).trim(),
+          localUrl: (safeReadStorage(STORAGE_KEYS.localUrl) || DEFAULT_CONFIG.localUrl).trim(),
+          localModel: (safeReadStorage(STORAGE_KEYS.localModel) || DEFAULT_CONFIG.localModel).trim(),
+          localKey: (safeReadStorage(STORAGE_KEYS.localKey) || DEFAULT_CONFIG.localKey).trim()
+        };
+      } catch (_err) {
+        return { ...DEFAULT_CONFIG };
+      }
+    }
+
+    function saveConfig(partial = {}) {
+      const merged = { ...getConfig(), ...(partial || {}) };
+      const provider = merged.provider === 'preview' ? 'gemini_preview' : (merged.provider || DEFAULT_CONFIG.provider);
+      const persisted = safeWriteStorage(STORAGE_KEYS.activeProvider, provider);
+      safeWriteStorage(STORAGE_KEYS.geminiKey, (merged.geminiKey || '').trim());
+      safeWriteStorage(STORAGE_KEYS.geminiModel, (merged.geminiModel || DEFAULT_CONFIG.geminiModel).trim());
+      safeWriteStorage(STORAGE_KEYS.openaiKey, (merged.openaiKey || '').trim());
+      safeWriteStorage(STORAGE_KEYS.openaiModel, (merged.openaiModel || DEFAULT_CONFIG.openaiModel).trim());
+      safeWriteStorage(STORAGE_KEYS.localProtocol, (merged.localProtocol || DEFAULT_CONFIG.localProtocol).trim());
+      safeWriteStorage(STORAGE_KEYS.localUrl, (merged.localUrl || '').trim());
+      safeWriteStorage(STORAGE_KEYS.localModel, (merged.localModel || '').trim());
+      safeWriteStorage(STORAGE_KEYS.localKey, (merged.localKey || '').trim());
+      return { persisted, config: getConfig() };
+    }
+
+    function clearConfig() {
+      Object.values(STORAGE_KEYS).forEach(safeRemoveStorage);
+      return getConfig();
+    }
+
+    function updateProviderStatusUI() {
+      try {
+        const cfg = getConfig();
+        const dot = document.getElementById('nav-status-dot');
+        const dotMobile = document.getElementById('nav-status-dot-mobile');
+        const label = document.getElementById('nav-status-label');
+        const hudBadge = document.getElementById('hud-engine-badge');
+        const bannerText = document.getElementById('fallback-banner-text');
+
+        let dotClass = 'w-2 h-2 rounded-full bg-slate-400';
+        let labelText = '離線 Canvas';
+        let bannerMsg = '目前使用離線 Canvas 攝影棚預覽 — 點擊「AI 引擎設定」可切換雲端或本機 AI';
+
+        if (cfg.provider === 'gemini_preview') {
+          dotClass = 'w-2 h-2 rounded-full bg-violet-400';
+          labelText = 'Gemini 內建預覽';
+          bannerMsg = '已啟用 Gemini 內建預覽 (免金鑰通道) — 僅限 Gemini 預覽視窗內直連';
+        } else if (cfg.provider === 'gemini') {
+          dotClass = cfg.geminiKey ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
+          labelText = cfg.geminiKey ? 'Gemini AI' : 'Gemini (未填金鑰)';
+          bannerMsg = cfg.geminiKey ? `已啟用 Google Gemini（${cfg.geminiModel}）` : '已選擇 Gemini 但尚未填入 API Key';
+        } else if (cfg.provider === 'openai') {
+          dotClass = cfg.openaiKey ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
+          labelText = cfg.openaiKey ? 'OpenAI ChatGPT' : 'OpenAI (未填金鑰)';
+          bannerMsg = cfg.openaiKey ? `已啟用 OpenAI ChatGPT（${cfg.openaiModel}）` : '已選擇 OpenAI 但尚未填入 API Key';
+        } else if (cfg.provider === 'local') {
+          dotClass = cfg.localUrl ? 'w-2 h-2 rounded-full bg-amber-400' : 'w-2 h-2 rounded-full bg-slate-400';
+          labelText = cfg.localUrl ? '本機電腦 AI' : '本機 AI (未填網址)';
+          bannerMsg = cfg.localUrl ? '已啟用本機電腦 AI 端點' : '已選擇本機電腦 AI 但尚未填寫端點網址';
+        }
+
+        if (dot) dot.className = dotClass;
+        if (dotMobile) dotMobile.className = `sm:hidden ${dotClass}`;
+        if (label) label.textContent = labelText;
+        if (hudBadge) hudBadge.textContent = labelText;
+        if (bannerText) bannerText.textContent = bannerMsg;
+      } catch (_err) { /* ignore */ }
+    }
+
+    window.DEFAULT_CONFIG = DEFAULT_CONFIG;
+    window.getConfig = getConfig;
+    window.saveConfig = saveConfig;
+    window.clearConfig = clearConfig;
+    window.updateProviderStatusUI = updateProviderStatusUI;
+
     const COLOR_FAMILIES = [
       { id: 'all', name: '全部' },
       { id: 'neutral', name: '中性黑白灰' },
@@ -579,10 +670,8 @@
       { id: 'earth', name: '大地莫蘭迪' }
     ];
 
-    // 1 個預設原色 + 64 色（8 色系 × 8 階）
     const COLORS = [
       { id: 'default', name: '預設原色', en: 'original lookbook tone', family: 'all', hex: '#d6ccc2' },
-      // 1. 中性黑白灰 (8)
       { id: 'n1', name: '純淨白', en: 'pure white', family: 'neutral', hex: '#ffffff' },
       { id: 'n2', name: '象牙白', en: 'ivory white', family: 'neutral', hex: '#f8fafc' },
       { id: 'n3', name: '珍珠灰', en: 'pearl gray', family: 'neutral', hex: '#e5e7eb' },
@@ -591,7 +680,6 @@
       { id: 'n6', name: '鋼鐵灰', en: 'steel gray', family: 'neutral', hex: '#64748b' },
       { id: 'n7', name: '炭晶灰', en: 'charcoal gray', family: 'neutral', hex: '#374151' },
       { id: 'n8', name: '曜石黑', en: 'obsidian black', family: 'neutral', hex: '#111827' },
-      // 2. 紅粉莓果 (8)
       { id: 'r1', name: '櫻花粉', en: 'sakura pink', family: 'red_pink', hex: '#fbcfe8' },
       { id: 'r2', name: '蜜桃粉', en: 'peach blush pink', family: 'red_pink', hex: '#f9a8d4' },
       { id: 'r3', name: '玫瑰粉', en: 'rose pink', family: 'red_pink', hex: '#f472b6' },
@@ -600,7 +688,6 @@
       { id: 'r6', name: '正紅', en: 'classic crimson red', family: 'red_pink', hex: '#ef4444' },
       { id: 'r7', name: '莓果紅', en: 'berry red', family: 'red_pink', hex: '#be123c' },
       { id: 'r8', name: '酒紅', en: 'burgundy wine', family: 'red_pink', hex: '#881337' },
-      // 3. 橘杏暖棕 (8)
       { id: 'o1', name: '杏桃奶', en: 'apricot cream', family: 'orange', hex: '#ffedd5' },
       { id: 'o2', name: '甜橙蜜', en: 'soft peach orange', family: 'orange', hex: '#fed7aa' },
       { id: 'o3', name: '蜜瓜橘', en: 'melon orange', family: 'orange', hex: '#fdba74' },
@@ -609,7 +696,6 @@
       { id: 'o6', name: '焦糖橘', en: 'burnt orange', family: 'orange', hex: '#ea580c' },
       { id: 'o7', name: '琥珀棕', en: 'amber rust', family: 'orange', hex: '#c2410c' },
       { id: 'o8', name: '陶土紅', en: 'terracotta', family: 'orange', hex: '#9a3412' },
-      // 4. 黃奶油金 (8)
       { id: 'y1', name: '奶油黃', en: 'butter cream yellow', family: 'yellow', hex: '#fef9c3' },
       { id: 'y2', name: '檸檬奶', en: 'soft lemon yellow', family: 'yellow', hex: '#fef08a' },
       { id: 'y3', name: '向日葵黃', en: 'sunflower yellow', family: 'yellow', hex: '#facc15' },
@@ -618,7 +704,6 @@
       { id: 'y6', name: '萊姆黃', en: 'lime zest', family: 'yellow', hex: '#a3e635' },
       { id: 'y7', name: '青檸黃', en: 'chartreuse', family: 'yellow', hex: '#84cc16' },
       { id: 'y8', name: '橄欖金', en: 'olive gold', family: 'yellow', hex: '#65a30d' },
-      // 5. 綠薄荷森 (8)
       { id: 'g1', name: '薄荷冰', en: 'ice mint', family: 'green', hex: '#d1fae5' },
       { id: 'g2', name: '海沫綠', en: 'seafoam mint', family: 'green', hex: '#a7f3d0' },
       { id: 'g3', name: '開心果綠', en: 'pistachio green', family: 'green', hex: '#6ee7b7' },
@@ -627,7 +712,6 @@
       { id: 'g6', name: '鼠尾草綠', en: 'sage green', family: 'green', hex: '#4d7c0f' },
       { id: 'g7', name: '森林綠', en: 'forest green', family: 'green', hex: '#15803d' },
       { id: 'g8', name: '墨綠', en: 'deep pine green', family: 'green', hex: '#14532d' },
-      // 6. 藍天海靛 (8)
       { id: 'b1', name: '冰川藍', en: 'ice glacier blue', family: 'blue', hex: '#e0f2fe' },
       { id: 'b2', name: '粉藍', en: 'baby sky blue', family: 'blue', hex: '#bae6fd' },
       { id: 'b3', name: '天藍', en: 'sky blue', family: 'blue', hex: '#38bdf8' },
@@ -636,7 +720,6 @@
       { id: 'b6', name: '靛青藍', en: 'indigo blue', family: 'blue', hex: '#4f46e5' },
       { id: 'b7', name: '藏青藍', en: 'navy blue', family: 'blue', hex: '#1e3a8a' },
       { id: 'b8', name: '午夜藍', en: 'midnight navy', family: 'blue', hex: '#172554' },
-      // 7. 紫薰衣草 (8)
       { id: 'p1', name: '薰衣草紫', en: 'soft lavender', family: 'purple', hex: '#f3e8ff' },
       { id: 'p2', name: '丁香紫', en: 'lilac purple', family: 'purple', hex: '#e9d5ff' },
       { id: 'p3', name: '紫羅蘭', en: 'violet purple', family: 'purple', hex: '#c084fc' },
@@ -645,7 +728,6 @@
       { id: 'p6', name: '洋紅紫', en: 'magenta plum', family: 'purple', hex: '#c026d3' },
       { id: 'p7', name: '梅子紫', en: 'plum berry', family: 'purple', hex: '#86198f' },
       { id: 'p8', name: '暗夜紫', en: 'deep eggplant', family: 'purple', hex: '#4a044e' },
-      // 8. 大地莫蘭迪 (8)
       { id: 'br1', name: '燕麥奶', en: 'oat milk cream', family: 'earth', hex: '#f5f0e6' },
       { id: 'br2', name: '暖米色', en: 'warm beige', family: 'earth', hex: '#e7dcc8' },
       { id: 'br3', name: '卡其沙', en: 'sand khaki', family: 'earth', hex: '#d6c7b2' },
@@ -657,60 +739,202 @@
     ];
 
     const CATEGORIES = [
-      { id: 'all', name: '全部 (38)' },
-      { id: 'sportswear', name: '運動瑜珈 (8)' },
-      { id: 'uniform', name: '制服水手 (5)' },
-      { id: 'dress', name: '禮服公主 (6)' },
-      { id: 'lace', name: '蕾絲家居 (5)' },
-      { id: 'swimwear', name: '比基尼泳裝 (5)' },
-      { id: 'casual', name: '日常休閒 (9)' }
+      { id: 'all', name: '全部' },
+      { id: 'erlun', name: '二崙國中衣服', special: true },
+      { id: 'sportswear', name: '運動瑜珈' },
+      { id: 'swimwear', name: '比基尼泳裝' },
+      { id: 'uniform', name: '制服水手' },
+      { id: 'dress', name: '禮服公主' },
+      { id: 'lace', name: '蕾絲家居' },
+      { id: 'casual', name: '日常休閒' }
+    ];
+
+    const YOGA_CATALOG = [
+      ['交叉美背高腰瑜珈套裝', 'X型露背短版上衣＋提臀高腰九分褲，彈力排汗'],
+      ['單肩挖空修身瑜珈服', '不對稱單肩剪裁＋貼身收腹褲，俐落線條'],
+      ['前拉鍊長袖機能瑜珈衣', '半開襟拉鍊立領＋拇指孔袖口，戶外運動首選'],
+      ['削肩羅紋運動背心套裝', '坑條紋理美肩背心＋高腰單車褲，包覆感佳'],
+      ['蝴蝶結綁帶露背瑜珈衣', '後背交叉細帶設計＋微喇叭瑜珈褲，優雅修身'],
+      ['網紗拼接透氣瑜珈套裝', '腋下與腿側透氣網紗＋高腰束腹褲，清爽不悶熱'],
+      ['工字背高強度運動內衣', '穩固支撐工字背＋高腰緊身褲，跳操跑步適用'],
+      ['無縫針織連身瑜珈褲', '一體成型連身剪裁＋美臀微笑線，零束縛感'],
+      ['短版連帽衛衣瑜珈組', '落肩短版帽踢＋抽繩束口褲，暖身穿搭必備'],
+      ['繞頸掛脖美背瑜珈服', '細帶繞頸凸顯鎖骨＋高腰九分褲，顯瘦拉長'],
+      ['側抽繩皺褶提臀瑜珈褲', '兩側可調抽繩設計＋一字領背心，修飾臀型'],
+      ['雙肩帶交叉瑜珈背心', '雙層細肩帶層次＋高腰單車短褲，輕盈自在'],
+      ['高領無袖修身訓練衣', '極簡高領包覆＋高腰收腹褲，韓系健身房風'],
+      ['U領美背瑜珈吊帶組', '大U領露背設計＋微壓彈力褲，伸展零卡頓'],
+      ['開衩喇叭瑜珈褲套裝', '小腿前開衩微喇褲＋短版包覆上衣，顯腿長'],
+      ['撞色滾邊復古瑜珈套裝', '對比色滾邊勾勒身形＋高腰緊身褲，俏皮活潑'],
+      ['落肩長袖防曬瑜珈衫', '輕薄冰絲防曬布料＋高腰九分褲，晨跑必備'],
+      ['扭結前襟短版瑜珈衣', '胸前抓皺扭結設計＋高腰單車褲，層次分明'],
+      ['方領修身運動背心組', '法式方領修飾肩頸＋高腰提臀褲，氣質滿分'],
+      ['鏤空編織背心瑜珈套裝', '背部幾何鏤空＋高腰緊身褲，透氣有型'],
+      ['假兩件短褲瑜珈套裝', '內層緊身褲＋外層飄逸短褲，遮胯安全感高'],
+      ['高衩芭蕾風瑜珈連身衣', '芭蕾舞者線條剪裁＋柔軟親膚面料，線條優美'],
+      ['拉鍊高領緊身瑜珈服', '全拉鍊修身版型＋高腰九分褲，俐落冷感'],
+      ['荷葉下擺運動短版衣', '微傘狀下擺遮腰肉＋高腰單車褲，甜美實穿'],
+      ['雙色拼接機能瑜珈組', '上下身撞色拼接＋高腰收腹褲，視覺比例佳'],
+      ['斜肩不對稱瑜珈套裝', '單邊長袖斜肩設計＋高腰緊身褲，時尚吸睛'],
+      ['後綁帶鏤空瑜珈背心', '背部可調蝴蝶結＋高腰九分褲，細節滿分'],
+      ['雲感磨毛秋冬瑜珈套裝', '雙面刷毛保暖材質＋高腰踩腳褲，寒流也能練'],
+      ['一字領露鎖骨瑜珈衣', '平口一字領剪裁＋高腰單車褲，展現肩線'],
+      ['束口工裝風運動套裝', '立體口袋束口褲＋短版拉鍊外套，街頭感強'],
+      ['細肩帶交叉美胸瑜珈組', '集中托胸細肩帶＋高腰提臀褲，穩定服貼'],
+      ['透膚蕾絲拼接瑜珈服', '局部雕花透膚設計＋高腰九分褲，低調性感'],
+      ['寬肩帶高支撐訓練套裝', '加寬肩帶減壓＋高腰緊身褲，重訓專用'],
+      ['側開衩長版瑜珈背心', '蓋臀長度修飾身形＋高腰單車褲，自在百搭'],
+      ['漸層渲染冰絲瑜珈套裝', '自然暈染色彩＋高腰九分褲，拍照超上鏡'],
+      ['V領收腰運動連身褲', '修身剪裁拉長身形＋高腰提臀，一件搞定'],
+      ['雙拉鍊可調領瑜珈衣', '上下雙向拉鍊＋高腰緊身褲，穿脫超方便'],
+      ['菱格壓紋輕量瑜珈組', '立體菱格織紋＋高腰單車褲，質感升級'],
+      ['網球風百褶運動套裝', '短版 Polo 領上衣＋內襯安全百褶裙，活力滿分'],
+      ['極簡曜黑雕塑瑜珈套裝', '高彈力塑形面料＋高腰九分褲，顯瘦天花板']
+    ];
+
+    const BIKINI_CATALOG = [
+      ['掛脖挖空比基尼泳裝', '前胸小挖空掛脖設計＋高衩泳褲，顯高顯瘦'],
+      ['經典三角綁帶比基尼', '可調式頸後與側邊綁帶，海灘度假必備'],
+      ['平口抹胸荷葉比基尼', '一字抹胸搭配浪漫荷葉邊，甜美不走光'],
+      ['交叉繞頸露背比基尼', '胸前交叉收攏＋美背綁帶，集中托胸'],
+      ['金屬環扣高衩比基尼', '側邊金屬環裝飾＋高衩剪裁，摩登性感'],
+      ['荷葉邊一字肩泳裝組', '寬版荷葉遮手臂＋高腰泳褲，修飾肩寬'],
+      ['前拉鍊運動衝浪泳裝', '短袖前拉鍊防磨設計＋修身泳褲，水上活動佳'],
+      ['側挖空連身性感泳衣', '腰側幾何挖空＋高衩腿口，曲線畢露'],
+      ['深V美背連身度假泳衣', '深V剪裁＋交叉美背綁帶，優雅俐落'],
+      ['法式方領復古連身泳裝', '方領收腰版型＋平口泳褲，氣質耐看'],
+      ['綁帶抽繩皺褶比基尼', '胸前可調抽繩抓皺，自由變化罩杯深度'],
+      ['不對稱單肩比基尼套裝', '單邊寬肩帶設計＋高腰泳褲，設計感強'],
+      ['蕾絲鉤織度假比基尼', '手工感鉤織面料＋流蘇細節，波希米亞風'],
+      ['高腰收腹兩截式泳裝', '高腰褲頭包覆小腹＋短版上衣，安全感十足'],
+      ['蝴蝶結美背比基尼組', '後背大蝴蝶結點綴＋三角泳褲，少女感滿分'],
+      ['抹胸抓皺防滑比基尼', '內建防滑膠條＋可拆肩帶，戲水更安心'],
+      ['鏤空編織連身泳衣', '腹部交叉編織鏤空＋高衩設計，泳池焦點'],
+      ['運動背心式兩截泳裝', '工字背支撐上衣＋高腰泳褲，游泳訓練適用'],
+      ['珍珠鏈條掛脖比基尼', '細緻珍珠肩帶點綴，奢華海島風'],
+      ['撞色滾邊復古比基尼', '亮色滾邊勾勒輪廓，陽光活潑感'],
+      ['長袖防曬拉鍊泳裝組', 'UPF 防曬長袖上衣＋高衩泳褲，怕曬首選'],
+      ['V領扭結集中比基尼', '扭結聚攏剪裁＋側綁帶泳褲，胸型飽滿'],
+      ['露背綁帶連身泳衣', '正面簡約包覆＋背部交叉綁帶，反差感強'],
+      ['皺褶荷葉裙擺泳裝', '下身裙擺遮臀設計，微肉女孩友善'],
+      ['掛脖亮面緞感比基尼', '絲光反光面料＋細帶綁結，晚宴泳池派對'],
+      ['側邊扣環高腰比基尼', '高腰收腹搭配側環扣，復古名伶風'],
+      ['雙層荷葉露肩泳裝', '雙層波浪袖遮肉＋修身泳褲，甜美俏皮'],
+      ['交叉細帶鏤空比基尼', '腰間交叉綁帶設計，展現纖細腰線'],
+      ['運動短褲式兩截泳裝', '平口四角泳褲＋短版背心，活動超自如'],
+      ['繞頸蕾絲邊比基尼', '蕾絲滾邊襯托膚色，浪漫度假感'],
+      ['斜肩荷葉連身泳衣', '單邊荷葉肩帶＋修身剪裁，優雅顯瘦'],
+      ['前綁帶集中比基尼', '胸前交叉綁帶可調鬆緊，集中效果佳'],
+      ['高衩美臀泳衣套裝', '經典剪裁拉長腿部比例，攝影棚必備'],
+      ['網紗罩衫搭配比基尼', '半透網紗罩衫＋內搭比基尼，層次豐富'],
+      ['復古波點綁帶比基尼', '經典波點印花感＋高腰泳褲，俏皮減齡'],
+      ['深U領修身連身泳裝', '拉長頸部線條＋收腰剪裁，極簡高級'],
+      ['金屬排扣前開比基尼', '前排扣設計＋高衩泳褲，個性街頭感'],
+      ['露肩抽繩兩截式泳裝', '可調肩線高度＋高腰泳褲，百變穿法'],
+      ['雙色拼接衝浪比基尼', '撞色剪接線條＋高彈面料，動感十足'],
+      ['極簡曜黑高衩比基尼', '純黑修身版型＋俐落剪裁，經典不敗']
+    ];
+
+    const UNIFORM_CATALOG = [
+      ['關東襟深藍水手服套裝', '經典關東襟領片＋白線滾邊＋百褶裙，日系校園'],
+      ['關西襟米白水手服套裝', '柔和關西襟剪裁＋領結＋深色百褶裙，氣質清新'],
+      ['短袖夏日水手服套裝', '透氣短袖襯衫＋格紋百褶裙，清爽學院風'],
+      ['長袖秋冬水手服套裝', '挺括長袖上衣＋深色百褶裙，書卷氣息'],
+      ['西裝外套學院制服組', '修身西裝外套＋領帶＋格紋裙，英倫名校感'],
+      ['針織背心學院風套裝', 'V領麻花背心＋白襯衫＋百褶裙，溫柔減齡'],
+      ['格紋百褶裙制服套裝', '經典蘇格蘭格紋裙＋短版襯衫，青春洋溢'],
+      ['蝴蝶結領結水手服', '大尺寸緞帶領結＋水手領上衣，甜美學院'],
+      ['海軍藍滾邊水手服組', '深海藍領片搭配白雙條紋，經典耐看'],
+      ['酒紅學院西裝制服', '酒紅色西裝外套＋白襯衫＋百褶裙，復古高級'],
+      ['灰色針織開衫制服組', '短版開衫毛衣＋百褶裙，日系日常感'],
+      ['水手領連身裙制服', '一體式水手領洋裝＋腰帶，俐落好穿'],
+      ['雙排扣制服外套套裝', '金色鈕扣雙排扣外套＋百褶裙，正式典雅'],
+      ['白襯衫領帶學院組', '俐落短袖襯衫＋條紋領帶＋深裙，清爽俐落'],
+      ['深棕格紋學院制服', '暖棕格紋百褶裙＋奶油白襯衫，秋日氛圍'],
+      ['無袖背心裙制服套裝', '背心裙疊穿白襯衫，層次分明'],
+      ['運動風校園外套套裝', '拉鍊校服外套＋側條紋長褲，社團日常'],
+      ['蕾絲領邊甜美制服', '細緻蕾絲花邊水手領，夢幻日系風'],
+      ['藏青百褶短裙制服組', '高腰打摺短裙＋短版襯衫，顯腿長'],
+      ['經典黑白水手服套裝', '黑白對比水手領＋百褶裙，攝影棚百搭']
+    ];
+
+    const DRESS_CATALOG = [
+      ['香檳緞面晚宴禮服', '光澤緞面剪裁＋收腰魚尾裙襬，典雅高貴'],
+      ['抹胸公主蓬蓬紗裙', '立體抓皺抹胸＋多層薄紗裙，夢幻氣場'],
+      ['掛脖露背修身長禮服', '修身剪裁凸顯線條＋開衩設計，俐落迷人'],
+      ['法式方領復古晚禮服', '古典方領＋泡泡袖細節，優雅端莊'],
+      ['斜肩垂墜絲絨禮服', '絲絨光澤＋不對稱肩帶，低調奢華'],
+      ['細肩帶亮片派對禮服', '輕盈垂墜裙身＋細肩帶，派對焦點']
+    ];
+
+    const LACE_CATALOG = [
+      ['法式蕾絲吊帶家居服', '真絲感緞面＋胸前蕾絲花邊，溫柔慵懶'],
+      ['雕花蕾絲短褲睡衣組', '透氣棉柔面料＋蕾絲滾邊，舒適居家'],
+      ['交叉美背蕾絲家居裙', '細肩帶美背剪裁＋輕柔裙襬，浪漫自在'],
+      ['奶油白蕾絲開衫套裝', '蕾絲罩衫＋內搭背心短褲，氣質滿分'],
+      ['復古蕾絲滾邊睡袍組', '柔順垂墜面料＋細緻蕾絲邊，飯店度假風']
+    ];
+
+    const CASUAL_CATALOG = [
+      ['燕麥針織短版上衣組', '柔軟針織衫＋高腰直筒褲，日常百搭'],
+      ['廓形襯衫搭配牛仔褲', '寬鬆男友風襯衫＋修身褲型，隨性俐落'],
+      ['連帽衛衣休閒套裝', '落肩帽踢＋同色系棉褲，舒適出遊'],
+      ['修身打底衫＋風衣外套', '經典卡其風衣疊穿，都會通勤風'],
+      ['法式條紋針織衫套裝', '海魂條紋上衣＋高腰寬褲，清爽減齡'],
+      ['短版皮衣搭配百褶裙', '率性短版外套＋甜美裙襬，甜酷混搭'],
+      ['莫蘭迪針織開衫套裝', '柔和色調開衫＋直筒裙，溫柔知性'],
+      ['工裝背心疊穿白T恤', '機能口袋背心＋實穿白T，街頭質感'],
+      ['簡約棉麻襯衫套裝', '透氣棉麻材質＋寬鬆褲管，夏日首選']
     ];
 
     const OUTFITS = [
-      // 運動瑜珈 (8)
-      { id: 'sp1', cat: 'sportswear', name: '交叉美背瑜珈套裝', tag: '韓系健身', defaultColor: 'oat taupe', prompt: 'activewear studio lookbook: wrap-front athletic studio top paired with fitted high-waist biker shorts' },
-      { id: 'sp2', cat: 'sportswear', name: '高腰緊身運動褲組', tag: '高支撐', defaultColor: 'slate gray', prompt: 'activewear studio lookbook: seamless crew-neck gym crop top paired with high-waist sculpted compression leggings' },
-      { id: 'sp3', cat: 'sportswear', name: '網眼拼接無袖背心', tag: '透氣機能', defaultColor: 'charcoal gray', prompt: 'activewear studio lookbook: breathable mesh-panel sleeveless athletic tank with fitted running shorts' },
-      { id: 'sp4', cat: 'sportswear', name: '機能短版運動上衣', tag: '修身拉鍊', defaultColor: 'ice blue', prompt: 'activewear studio lookbook: fitted long-sleeve zip-up cropped athletic top with matching yoga pants' },
-      { id: 'sp5', cat: 'sportswear', name: '連帽拉鍊運動外套套裝', tag: '戶外慢跑', defaultColor: 'navy blue', prompt: 'activewear studio lookbook: fitted zip hoodie jacket paired with tapered athletic jogger pants' },
-      { id: 'sp6', cat: 'sportswear', name: '細肩帶小背心搭配瑜伽褲', tag: '瑜珈必備', defaultColor: 'taupe beige', prompt: 'activewear studio lookbook: fitted thin-strap athletic tank top paired with high-waist full-length yoga leggings' },
-      { id: 'sp7', cat: 'sportswear', name: '網球百褶短裙套裝', tag: '活力學院', defaultColor: 'crisp white', prompt: 'activewear studio lookbook: fitted sleeveless tennis tank paired with crisp pleated athletic tennis skirt' },
-      { id: 'sp8', cat: 'sportswear', name: '交叉綁帶運動內衣與單車褲', tag: '曲線運動', defaultColor: 'obsidian black', prompt: 'activewear studio lookbook: criss-cross strap sports bra paired with fitted high-waist biker shorts' },
-      // 制服水手 (5)
-      { id: 'un1', cat: 'uniform', name: '經典藏青水手服與紅領巾', tag: '日系經典', defaultColor: 'navy blue and white', prompt: 'editorial lookbook photography: classic tailored sailor-collar school uniform blouse with ribbon tie and pleated skirt' },
-      { id: 'un2', cat: 'uniform', name: '白色短袖水手服與格紋裙', tag: '夏季學院', defaultColor: 'white and navy', prompt: 'editorial lookbook photography: short-sleeve summer sailor uniform top paired with plaid pleated skirt' },
-      { id: 'un3', cat: 'uniform', name: '韓系學院襯衫與百褶裙', tag: '氣質學院', defaultColor: 'white and charcoal', prompt: 'editorial lookbook photography: tailored button-down collared shirt with knit vest and pleated mini skirt' },
-      { id: 'un4', cat: 'uniform', name: '英倫西裝制服外套套裝', tag: '英倫校風', defaultColor: 'charcoal blazer', prompt: 'editorial lookbook photography: structured academy blazer over white shirt with ribbon tie and pleated skirt' },
-      { id: 'un5', cat: 'uniform', name: '緞面領帶深灰學院制服', tag: '灰階質感', defaultColor: 'dove gray', prompt: 'editorial lookbook photography: smart academic shirt with satin necktie and high-waist dark gray pleated skirt' },
-      // 禮服公主 (6)
-      { id: 'dr1', cat: 'dress', name: '粉紅薄紗蓬蓬公主裙', tag: '夢幻薄紗', defaultColor: 'pastel pink', prompt: 'editorial evening wear lookbook: romantic multi-layered tulle princess ballgown dress with fitted bodice' },
-      { id: 'dr2', cat: 'dress', name: '香檳色高開衩長裙', tag: '紅毯開衩', defaultColor: 'champagne gold', prompt: 'editorial evening wear lookbook: elegant satin evening gown with sophisticated high side slit and draped waist' },
-      { id: 'dr3', cat: 'dress', name: '白色蕾絲魚尾小禮服', tag: '修身魚尾', defaultColor: 'ivory white', prompt: 'editorial evening wear lookbook: tailored floral lace mermaid cocktail dress with delicate scalloped hem' },
-      { id: 'dr4', cat: 'dress', name: '淺藍漸層紗質舞會長裙', tag: '仙氣飄逸', defaultColor: 'sky blue gradient', prompt: 'editorial evening wear lookbook: ethereal gradient sky-blue chiffon evening gown with flowing skirt' },
-      { id: 'dr5', cat: 'dress', name: '平口小禮服', tag: '俐落晚宴', defaultColor: 'obsidian black', prompt: 'editorial evening wear lookbook: sleek strapless tailored mini cocktail dress with structured silhouette' },
-      { id: 'dr6', cat: 'dress', name: '大露背綁帶洋裝', tag: '露背設計', defaultColor: 'burgundy wine', prompt: 'editorial red carpet backless evening gown with delicate tie-back straps and sleek floor-length drape' },
-      // 蕾絲家居 (5)
-      { id: 'la1', cat: 'lace', name: '法式白色蕾絲上衣與長裙', tag: '法式鏤空', defaultColor: 'cream white', prompt: 'editorial lookbook photography: French floral lace blouse paired with airy tiered lace skirt' },
-      { id: 'la2', cat: 'lace', name: '黑色透邊蕾絲修身洋裝', tag: '精緻花邊', defaultColor: 'black', prompt: 'editorial lookbook photography: modest lined black floral lace cocktail dress with sheer lace sleeve trim' },
-      { id: 'la3', cat: 'lace', name: '緞面細肩帶蕾絲睡裙', tag: '絲滑光澤', defaultColor: 'pearl ivory', prompt: 'editorial loungewear lookbook: minimalist satin slip lounge dress with delicate lace neckline trim' },
-      { id: 'la4', cat: 'lace', name: '裸色針織開衫與蕾絲背心', tag: '慵懶針織', defaultColor: 'warm beige', prompt: 'editorial loungewear lookbook: soft knit cardigan draped over lace-trimmed camisole and lounge pants' },
-      { id: 'la5', cat: 'lace', name: '米白刺繡蕾絲荷葉邊套裝', tag: '甜美兩件式', defaultColor: 'oat cream', prompt: 'editorial loungewear lookbook: embroidered cotton lace ruffled lounge top paired with matching relaxed shorts' },
-      // 比基尼泳裝 (5)
-      { id: 'sw1', cat: 'swimwear', name: '簡約三角綁帶比基尼', tag: '海灘型錄', defaultColor: 'ocean blue', prompt: 'editorial beachwear lookbook: classic two-piece halter resort beachwear set' },
-      { id: 'sw2', cat: 'swimwear', name: '高腰復古波點兩件式泳裝', tag: '復古高腰', defaultColor: 'navy polka dot', prompt: 'editorial beachwear lookbook: retro high-waisted polka dot two-piece swimsuit' },
-      { id: 'sw3', cat: 'swimwear', name: '削肩美背連身泳衣', tag: '俐落連身', defaultColor: 'espresso black', prompt: 'editorial beachwear lookbook: sleek halter-neck one-piece tailored swimsuit' },
-      { id: 'sw4', cat: 'swimwear', name: '荷葉邊甜美平口比基尼', tag: '甜美修飾', defaultColor: 'blush pink', prompt: 'editorial beachwear lookbook: ruffled bandeau two-piece resort swimsuit' },
-      { id: 'sw5', cat: 'swimwear', name: '運動風撞色衝浪泳裝', tag: '防曬撞色', defaultColor: 'teal and white', prompt: 'editorial beachwear lookbook: sporty color-block rash-guard athletic swim set' },
-      // 日常休閒 (9)
-      { id: 'ca1', cat: 'casual', name: '丹寧短褲與白T恤', tag: '夏日街頭', defaultColor: 'white and denim blue', prompt: 'editorial lookbook photography: crisp tucked-in cotton white t-shirt paired with high-waist denim shorts' },
-      { id: 'ca2', cat: 'casual', name: '針織衫與A字短裙', tag: '溫柔韓系', defaultColor: 'cream and camel', prompt: 'editorial lookbook photography: fitted soft ribbed knit sweater paired with tailored A-line mini skirt' },
-      { id: 'ca3', cat: 'casual', name: '寬鬆襯衫與直筒褲', tag: '都會通勤', defaultColor: 'sky blue and white', prompt: 'editorial lookbook photography: relaxed button-up cotton shirt tucked into high-waist straight-leg trousers' },
-      { id: 'ca4', cat: 'casual', name: '碎花連身洋裝', tag: '法式碎花', defaultColor: 'pastel floral', prompt: 'editorial lookbook photography: romantic floral-print chiffon midi dress with cinched waist' },
-      { id: 'ca5', cat: 'casual', name: '簡約風衣與高腰褲', tag: '英倫風衣', defaultColor: 'camel beige', prompt: 'editorial lookbook photography: classic belted trench coat layered over knit top and high-waist slim trousers' },
-      { id: 'ca6', cat: 'casual', name: '肩帶搭配短裙', tag: '清爽夏日', defaultColor: 'cream white', prompt: 'editorial lookbook photography: minimalist spaghetti-strap camisole top paired with tailored A-line mini skirt' },
-      { id: 'ca7', cat: 'casual', name: '一字領針織上衣與高腰短裙', tag: '露肩鎖骨', defaultColor: 'ivory cream', prompt: 'editorial lookbook photography: soft off-shoulder knit top showing collarbone paired with high-waist mini skirt' },
-      { id: 'ca8', cat: 'casual', name: '透膚雪紡襯衫內搭細肩帶背心', tag: '層次微透', defaultColor: 'pearl white', prompt: 'editorial lookbook photography: airy sheer chiffon blouse layered over a minimalist camisole top and tailored bottoms' },
-      { id: 'ca9', cat: 'casual', name: '削肩掛脖背心與高腰牛仔褲', tag: '削肩掛脖', defaultColor: 'sage green', prompt: 'editorial lookbook photography: sleek halter-neck fitted sleeveless top paired with high-waist straight-leg denim jeans' }
+      {
+        id: 'er1', code: 'EL-01', cat: 'erlun', lockedColor: true, lockedColorLabel: '固定純白襯衫 + 深藍紅棕格紋', lockedHex: '#f8fafc', silhouette: 'uniform',
+        name: '二崙國中夏季制服', desc: '固定純白短袖襯衫＋深藍紅棕格紋領與百褶裙', tag: '官方配色', defaultColor: 'fixed pure white short-sleeve shirt with dark navy-red-brown tartan plaid collar and skirt',
+        prompt: 'Taiwanese junior high school summer uniform (Erlun Junior High style): fixed pure white short-sleeve collared button-down shirt featuring a dark navy, burgundy red, and brown tartan plaid sailor-style flat collar, small embroidered chest pocket, paired with a matching dark navy-red-brown tartan plaid pleated knee-length skirt and white crew socks, neat clean student lookbook photograph'
+      },
+      {
+        id: 'er2', code: 'EL-02', cat: 'erlun', lockedColor: true, lockedColorLabel: '固定亮橘衣身 + 深藍黑插肩拼接', lockedHex: '#f97316', silhouette: 'sport_shorts',
+        name: '二崙國中運動服', desc: '固定亮橘前後衣身＋深藍黑插肩短袖與側邊拼接', tag: '官方配色', defaultColor: 'fixed vibrant bright orange body with dark navy-black raglan short sleeves and side panels',
+        prompt: 'Taiwanese junior high school PE athletic uniform (Erlun Junior High style): vibrant bright orange front and back body short-sleeve athletic t-shirt with dark navy-black raglan sleeves and dark navy-black side panels, paired with matching dark navy-black athletic shorts featuring thin bright orange side piping stripes and white crew socks, crisp studio lookbook photograph'
+      },
+      ...YOGA_CATALOG.map(([name, desc], i) => ({
+        id: `sp${i + 1}`, code: `YG-${String(i + 1).padStart(2, '0')}`, cat: 'sportswear',
+        silhouette: i % 5 === 0 ? 'skirt_set' : (i % 3 === 0 ? 'sport_shorts' : 'yoga'),
+        name, desc, tag: i % 2 === 0 ? '韓系健身' : '機能瑜珈',
+        defaultColor: 'taupe beige',
+        prompt: `activewear studio lookbook (${name}, ${desc}): sculpted athletic yoga set with breathable stretch fabric`
+      })),
+      ...BIKINI_CATALOG.map(([name, desc], i) => ({
+        id: `sw${i + 1}`, code: `BK-${String(i + 1).padStart(2, '0')}`, cat: 'swimwear',
+        silhouette: 'swim', name, desc, tag: i % 2 === 0 ? '海灘型錄' : '度假泳裝',
+        defaultColor: 'ocean blue',
+        prompt: `editorial beachwear lookbook (${name}, ${desc}): resort swimsuit or bikini set with clean silhouette`
+      })),
+      ...UNIFORM_CATALOG.map(([name, desc], i) => ({
+        id: `un${i + 1}`, code: `SF-${String(i + 1).padStart(2, '0')}`, cat: 'uniform',
+        silhouette: 'uniform', name, desc, tag: i % 2 === 0 ? '日系經典' : '學院制服',
+        defaultColor: 'navy and white',
+        prompt: `editorial lookbook photography (${name}, ${desc}): sailor collar or academy blazer school uniform with pleated skirt`
+      })),
+      ...DRESS_CATALOG.map(([name, desc], i) => ({
+        id: `dr${i + 1}`, code: `DR-${String(i + 1).padStart(2, '0')}`, cat: 'dress',
+        silhouette: 'dress', name, desc, tag: '晚宴禮服',
+        defaultColor: 'champagne gold',
+        prompt: `editorial evening wear lookbook (${name}, ${desc}): formal gown with refined drape`
+      })),
+      ...LACE_CATALOG.map(([name, desc], i) => ({
+        id: `la${i + 1}`, code: `LC-${String(i + 1).padStart(2, '0')}`, cat: 'lace',
+        silhouette: 'dress', name, desc, tag: '法式蕾絲',
+        defaultColor: 'cream white',
+        prompt: `editorial loungewear lookbook (${name}, ${desc}): delicate lace trim lounge outfit`
+      })),
+      ...CASUAL_CATALOG.map(([name, desc], i) => ({
+        id: `ca${i + 1}`, code: `CS-${String(i + 1).padStart(2, '0')}`, cat: 'casual',
+        silhouette: 'casual', name, desc, tag: '都會穿搭',
+        defaultColor: 'warm beige',
+        prompt: `editorial lookbook photography (${name}, ${desc}): smart casual everyday outfit`
+      }))
     ];
 
     const PRESETS = {
@@ -721,25 +945,22 @@
       voluptuous: { height: 166, bust: 96, waist: 72, hips: 106, fullness: 85, cup: 'E' }
     };
 
-    const ANGLES = [
-      { id: 'front', label: '正面', deg: 0, prompt: 'straight front view facing the camera' },
-      { id: 'three_quarter', label: '3/4', deg: 45, prompt: 'three-quarter angle view turned 45 degrees' },
-      { id: 'side', label: '側面', deg: 90, prompt: 'clean side profile view facing right' },
-      { id: 'back', label: '背面', deg: 170, prompt: 'full rear back view looking slightly over shoulder' }
+    const BURST_ANGLES = [
+      { id: 'front', label: '正面', yaw: 0, pitch: 0 },
+      { id: 'three_quarter', label: '3/4', yaw: 45, pitch: 6 },
+      { id: 'side', label: '側面', yaw: 90, pitch: 0 },
+      { id: 'back', label: '背面', yaw: 180, pitch: -4 }
     ];
 
-    /**
-     * ============================================================================
-     * 2. 全域狀態 (State)
-     * ============================================================================
-     */
     const STATE = {
       category: 'all',
+      outfitSearch: '',
       colorFamily: 'all',
       colorSearch: '',
-      outfitId: 'sp6',
+      outfitId: 'sp1',
       colorId: 'default',
-      angle: 'front',
+      yaw: 0,
+      pitch: 0,
       height: 168,
       bust: 84,
       waist: 62,
@@ -748,90 +969,75 @@
       cup: 'C',
       preset: 'standard',
       faceDataUrl: null,
+      faceLockId: '',
+      faceSeed: 409217,
+      lockFaceIdentity: true,
       showAlignGrid: true,
-      angleImages: {},
+      viewCache: {},
       history: [],
       compareRefActive: false,
       currentDisplayUrl: '',
       isGenerating: false
     };
 
-    /**
-     * ============================================================================
-     * 3. localStorage 讀取 / 寫入與狀態列更新
-     * ============================================================================
-     */
-    function getConfig() {
-      const read = k => { try { return (localStorage.getItem(k) || '').trim(); } catch { return ''; } };
-      return {
-        provider: read(STORAGE_KEYS.activeProvider) || 'canvas',
-        geminiKey: read(STORAGE_KEYS.geminiKey),
-        geminiModel: read(STORAGE_KEYS.geminiModel) || 'gemini-3.1-flash-image',
-        openaiKey: read(STORAGE_KEYS.openaiKey),
-        openaiModel: read(STORAGE_KEYS.openaiModel) || 'gpt-image-1',
-        localProtocol: read(STORAGE_KEYS.localProtocol) || 'sd_webui',
-        localUrl: read(STORAGE_KEYS.localUrl),
-        localModel: read(STORAGE_KEYS.localModel),
-        localKey: read(STORAGE_KEYS.localKey)
-      };
+    function clampPitch(v) {
+      return Math.max(-35, Math.min(35, Math.round(Number(v) || 0)));
     }
 
-    function updateProviderStatusUI() {
-      const cfg = getConfig();
-      const dot = document.getElementById('nav-status-dot');
-      const dotMobile = document.getElementById('nav-status-dot-mobile');
-      const label = document.getElementById('nav-status-label');
-      const hudBadge = document.getElementById('hud-engine-badge');
-      const bannerText = document.getElementById('fallback-banner-text');
+    function normalizeYaw(v) {
+      const n = Number(v) || 0;
+      const mod = ((n % 360) + 360) % 360;
+      return Math.round(mod);
+    }
 
-      let dotClass = 'w-2 h-2 rounded-full bg-slate-400';
-      let labelText = '離線 Canvas';
-      let bannerMsg = '目前使用離線 Canvas 攝影棚預覽 — 點擊「AI 引擎設定」可切換雲端或本機 AI';
+    function describeYaw(yaw) {
+      const y = normalizeYaw(yaw);
+      if (y <= 22 || y >= 338) return '正面';
+      if (y < 68) return '右前 3/4';
+      if (y < 112) return '右側';
+      if (y < 158) return '右後 3/4';
+      if (y <= 202) return '背面';
+      if (y < 248) return '左後 3/4';
+      if (y < 292) return '左側';
+      return '左前 3/4';
+    }
 
-      if (cfg.provider === 'gemini') {
-        if (cfg.geminiKey) {
-          dotClass = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-          labelText = 'Gemini AI';
-          bannerMsg = `已啟用 Google Gemini（${cfg.geminiModel}）— 金鑰僅存於本機瀏覽器`;
-        } else {
-          dotClass = 'w-2 h-2 rounded-full bg-amber-400';
-          labelText = 'Gemini (未填金鑰)';
-          bannerMsg = '已選擇 Gemini 但尚未填入 API Key，生成時將暫時使用 Canvas 預覽';
-        }
-      } else if (cfg.provider === 'openai') {
-        if (cfg.openaiKey) {
-          dotClass = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-          labelText = 'OpenAI ChatGPT';
-          bannerMsg = `已啟用 OpenAI ChatGPT（${cfg.openaiModel}）— 金鑰僅存於本機瀏覽器`;
-        } else {
-          dotClass = 'w-2 h-2 rounded-full bg-amber-400';
-          labelText = 'OpenAI (未填金鑰)';
-          bannerMsg = '已選擇 OpenAI 但尚未填入 API Key，生成時將暫時使用 Canvas 預覽';
-        }
-      } else if (cfg.provider === 'local') {
-        if (cfg.localUrl) {
-          dotClass = 'w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]';
-          labelText = '本機電腦 AI';
-          bannerMsg = `已啟用本機端點（${cfg.localProtocol === 'sd_webui' ? 'SD WebUI' : 'OpenAI 相容'}）`;
-        } else {
-          dotClass = 'w-2 h-2 rounded-full bg-slate-400';
-          labelText = '本機 AI (未填網址)';
-          bannerMsg = '已選擇本機電腦 AI 但尚未填寫端點網址，生成時將使用 Canvas 預覽';
-        }
+    function describePitch(pitch) {
+      const p = clampPitch(pitch);
+      if (p >= 12) return `仰角 +${p}°`;
+      if (p <= -12) return `俯角 ${p}°`;
+      return `平視 ${p >= 0 ? '+' : ''}${p}°`;
+    }
+
+    function computeFaceLockId(dataUrl) {
+      if (!dataUrl) return '';
+      let hash = 2166136261;
+      const sampleStep = Math.max(1, Math.floor(dataUrl.length / 2048));
+      for (let i = 0; i < dataUrl.length; i += sampleStep) {
+        hash ^= dataUrl.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
       }
-
-      if (dot) dot.className = dotClass;
-      if (dotMobile) dotMobile.className = `sm:hidden ${dotClass}`;
-      if (label) label.textContent = labelText;
-      if (hudBadge) hudBadge.textContent = labelText;
-      if (bannerText) bannerText.textContent = bannerMsg;
+      return `FACE-${(hash >>> 0).toString(16).toUpperCase().padStart(8, '0')}`;
     }
 
-    /**
-     * ============================================================================
-     * 4. 輔助函式
-     * ============================================================================
-     */
+    function updateFaceLockUI() {
+      const statusEl = document.getElementById('face-lock-status');
+      const chkLock = document.getElementById('chk-lock-face');
+      if (chkLock) chkLock.checked = STATE.lockFaceIdentity;
+      if (!statusEl) return;
+      if (!STATE.faceDataUrl) {
+        statusEl.textContent = '尚未鎖定臉部 ID（上傳裁切後自動產生）';
+        statusEl.className = 'text-[10px] font-mono text-slate-400';
+        return;
+      }
+      statusEl.textContent = STATE.lockFaceIdentity
+        ? `已鎖定同一張臉 · ${STATE.faceLockId} · Seed ${STATE.faceSeed}`
+        : `臉部鎖定已暫停 · ${STATE.faceLockId}`;
+      statusEl.className = STATE.lockFaceIdentity
+        ? 'text-[10px] font-mono text-emerald-300'
+        : 'text-[10px] font-mono text-amber-300';
+    }
+
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -839,20 +1045,11 @@
       el.textContent = msg;
       el.classList.remove('opacity-0', 'translate-y-2');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2800);
+      toastTimer = setTimeout(() => el.classList.add('opacity-0', 'translate-y-2'), 2600);
     }
 
     function getActiveOutfit() { return OUTFITS.find(o => o.id === STATE.outfitId) || OUTFITS[0]; }
     function getActiveColor() { return COLORS.find(c => c.id === STATE.colorId) || COLORS[0]; }
-    function getActiveAngle() { return ANGLES.find(a => a.id === STATE.angle) || ANGLES[0]; }
-
-    function angleFromSliderDeg(deg) {
-      const d = Number(deg);
-      if (d < 23) return ANGLES[0];
-      if (d < 68) return ANGLES[1];
-      if (d < 130) return ANGLES[2];
-      return ANGLES[3];
-    }
 
     function setLoading(show, text = '正在生成寫實穿搭照...') {
       STATE.isGenerating = show;
@@ -861,277 +1058,232 @@
       if (label) label.textContent = text;
       if (overlay) {
         overlay.classList.toggle('hidden', !show);
+        overlay.classList.toggle('pointer-events-none', !show);
         overlay.classList.toggle('flex', show);
       }
     }
 
-    function buildLookbookPrompt(angleObj) {
+    function buildCameraPrompt(yaw, pitch) {
+      const y = normalizeYaw(yaw);
+      const p = clampPitch(pitch);
+      const yawDesc = describeYaw(y);
+      const pitchDesc = p > 6
+        ? `low-angle upward camera shot tilted up ${p} degrees looking up at the model`
+        : p < -6
+          ? `high-angle downward camera shot tilted down ${Math.abs(p)} degrees looking down at the model`
+          : 'eye-level straight studio camera framing';
+      return `Spherical camera at horizontal yaw ${y}° (${yawDesc}) and vertical pitch ${p}° (${pitchDesc}).`;
+    }
+
+    function buildLookbookPrompt(yaw = STATE.yaw, pitch = STATE.pitch) {
       const outfit = getActiveOutfit();
       const color = getActiveColor();
-      const colorDesc = color.id === 'default'
+      const colorDesc = outfit.lockedColor
         ? outfit.defaultColor
-        : `${color.en} (${color.name}, hex ${color.hex})`;
-
+        : (color.id === 'default' ? outfit.defaultColor : `${color.en} (${color.name}, hex ${color.hex})`);
+      const faceRule = (STATE.faceDataUrl && STATE.lockFaceIdentity)
+        ? `CRITICAL IDENTITY LOCK (${STATE.faceLockId}, seed ${STATE.faceSeed}): Preserve the EXACT same person and facial identity from the attached reference face image across ALL angles — identical eyes, eyebrows, nose, lips, jawline, skin tone, and hairstyle. Do NOT generate a different face or random model.`
+        : `Consistency seed ${STATE.faceSeed}: maintain consistent model features across angles.`;
       return [
-        'Full-body commercial fashion studio lookbook photograph of a poised East Asian female model standing gracefully against a clean dark charcoal studio backdrop (#10141d).',
-        `Outfit: ${outfit.prompt}, primary color tone: ${colorDesc}.`,
-        `Proportions: height ${STATE.height} cm, ${STATE.cup} cup, ${STATE.bust}/${STATE.waist}/${STATE.hips} cm, body fullness ${STATE.fullness}%.`,
-        `Camera angle: ${angleObj.prompt}.`,
-        'Lighting: soft diffused editorial key light, crisp natural fabric texture, realistic folds, high-end photography, head to toe visible.'
+        'Full-body commercial fashion studio lookbook photograph of a poised East Asian female model against a clean dark charcoal studio backdrop.',
+        faceRule,
+        `Outfit [${outfit.code} - ${outfit.name}]: ${outfit.prompt}, primary color tone: ${colorDesc}.`,
+        `Proportions: height ${STATE.height} cm, ${STATE.cup} cup, ${STATE.bust}/${STATE.waist}/${STATE.hips} cm, fullness ${STATE.fullness}%.`,
+        buildCameraPrompt(yaw, pitch)
       ].join(' ');
     }
 
-    /**
-     * ============================================================================
-     * 5. 離線 HTML5 Canvas 攝影棚預覽合成器 (Fallback)
-     * ============================================================================
-     */
-    function renderFallbackStudioImage(angleObj = getActiveAngle()) {
+    function parseDataUrlParts(dataUrl) {
+      if (!dataUrl || typeof dataUrl !== 'string') return null;
+      const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+      if (!match) return null;
+      return { mimeType: match[1], data: match[2] };
+    }
+
+    function buildGeminiContents(prompt) {
+      const parts = [];
+      const faceParts = (STATE.faceDataUrl && STATE.lockFaceIdentity) ? parseDataUrlParts(STATE.faceDataUrl) : null;
+      if (faceParts) {
+        parts.push({ inlineData: { mimeType: faceParts.mimeType, data: faceParts.data } });
+      }
+      parts.push({ text: prompt });
+      return [{ role: 'user', parts }];
+    }
+
+    function renderFallbackStudioImage(yaw = STATE.yaw, pitch = STATE.pitch) {
+      const normYaw = normalizeYaw(yaw);
+      const normPitch = clampPitch(pitch);
       return new Promise(resolve => {
         const c = document.createElement('canvas');
-        c.width = 720;
-        c.height = 960;
+        c.width = 720; c.height = 960;
         const ctx = c.getContext('2d');
         const outfit = getActiveOutfit();
         const color = getActiveColor();
-        const accent = color.id === 'default' ? '#d6ccc2' : color.hex;
+        const accent = outfit.lockedColor ? (outfit.lockedHex || '#f8fafc') : (color.id === 'default' ? '#d6ccc2' : color.hex);
 
-        const bg = ctx.createRadialGradient(360, 290, 40, 360, 480, 620);
-        bg.addColorStop(0, '#273145');
-        bg.addColorStop(0.55, '#131722');
-        bg.addColorStop(1, '#090b10');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, c.width, c.height);
+        const bg = ctx.createRadialGradient(360, 290 + normPitch * 3, 40, 360, 480, 640);
+        bg.addColorStop(0, '#273145'); bg.addColorStop(0.55, '#131722'); bg.addColorStop(1, '#090b10');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
 
-        ctx.save();
-        ctx.fillStyle = 'rgba(59, 130, 246, 0.1)';
-        ctx.beginPath();
-        ctx.ellipse(360, 860, 220, 36, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(96, 165, 250, 0.3)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
-
-        const wScale = angleObj.id === 'side' ? 0.62 : angleObj.id === 'three_quarter' ? 0.86 : 1.0;
+        const yawRad = (normYaw * Math.PI) / 180;
+        const cosYaw = Math.cos(yawRad);
+        const sinYaw = Math.sin(yawRad);
+        const isBack = Math.abs(cosYaw) < 0.25 ? (normYaw > 180) : (cosYaw < 0);
+        const wScale = Math.max(0.45, Math.abs(cosYaw));
+        const pitchRatio = normPitch / 35; // +1 = low-angle (仰角), -1 = high-angle (俯角)
+        const vScale = 1 - Math.abs(pitchRatio) * 0.12;
         const fullFactor = 0.86 + (STATE.fullness / 100) * 0.28;
+
         const shoulderW = 84 * wScale * (STATE.bust / 84);
         const waistW = 56 * wScale * (STATE.waist / 62) * fullFactor;
         const hipW = 80 * wScale * (STATE.hips / 92) * fullFactor;
-        const hipY = 515;
+        const headY = 165 - pitchRatio * 18;
+        const torsoTopY = 255 - pitchRatio * 12;
+        const hipY = 515 + pitchRatio * 14;
 
         const drawLabelOverlay = () => {
-          ctx.fillStyle = 'rgba(11, 13, 19, 0.86)';
-          ctx.beginPath();
-          ctx.roundRect(40, 822, 640, 104, 18);
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(59, 130, 246, 0.45)';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          ctx.fillStyle = accent;
-          ctx.beginPath();
-          ctx.arc(88, 874, 22, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
-          ctx.stroke();
-
-          ctx.fillStyle = '#f8fafc';
-          ctx.font = 'bold 23px "Noto Sans TC", sans-serif';
-          ctx.fillText(outfit.name, 128, 864);
-
-          ctx.fillStyle = '#93c5fd';
-          ctx.font = '500 17px "Noto Sans TC", sans-serif';
-          ctx.fillText(`${color.name} (${color.id === 'default' ? 'AUTO' : color.hex.toUpperCase()}) · ${angleObj.label} (${angleObj.deg}°)`, 128, 898);
-
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '500 13px monospace';
-          ctx.textAlign = 'right';
-          ctx.fillText('LOCAL CANVAS PREVIEW', 658, 852);
-          ctx.textAlign = 'left';
+          ctx.fillStyle = 'rgba(11, 13, 19, 0.88)';
+          ctx.beginPath(); ctx.roundRect(40, 822, 640, 104, 18); ctx.fill();
+          ctx.strokeStyle = 'rgba(59, 130, 246, 0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = accent; ctx.beginPath(); ctx.arc(88, 874, 22, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 23px "Noto Sans TC", sans-serif'; ctx.fillText(`${outfit.code} · ${outfit.name}`, 128, 864);
+          ctx.fillStyle = '#93c5fd'; ctx.font = '500 17px "Noto Sans TC", sans-serif';
+          ctx.fillText(`${describeYaw(normYaw)} ${normYaw}° · ${describePitch(normPitch)}`, 128, 898);
         };
 
+        // 地面透視陰影（隨俯仰角位移）
+        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.beginPath();
+        ctx.ellipse(360 + sinYaw * 24, 800 + pitchRatio * 12, 110 * wScale + 20, 18, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 雙腿
+        const legHeight = 305 * vScale;
         ctx.fillStyle = '#e8c4a6';
         ctx.beginPath();
-        ctx.roundRect(360 - hipW * 0.72, hipY, hipW * 0.56, 325, 26);
-        ctx.roundRect(360 + hipW * 0.16, hipY, hipW * 0.56, 325, 26);
+        ctx.roundRect(360 - hipW * 0.72, hipY, hipW * 0.56, legHeight, 26);
+        ctx.roundRect(360 + hipW * 0.16, hipY, hipW * 0.56, legHeight, 26);
         ctx.fill();
-        ctx.beginPath();
-        ctx.roundRect(360 - shoulderW - 22, 262, 26, 232, 13);
-        ctx.roundRect(360 + shoulderW - 4, 262, 26, 232, 13);
-        ctx.fill();
-        ctx.fillRect(342, 212, 36, 52);
 
+        // 軀幹／服裝
         ctx.fillStyle = accent;
-        ctx.strokeStyle = 'rgba(255,255,255,0.24)';
-        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(360 - shoulderW, 255);
-        ctx.quadraticCurveTo(360 - waistW * 1.15, 380, 360 - waistW, 415);
-        ctx.quadraticCurveTo(360 - hipW * 1.12, 470, 360 - hipW * 0.95, hipY + 95);
-        ctx.lineTo(360 + hipW * 0.95, hipY + 95);
-        ctx.quadraticCurveTo(360 + hipW * 1.12, 470, 360 + waistW, 415);
-        ctx.quadraticCurveTo(360 + waistW * 1.15, 380, 360 + shoulderW, 255);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.moveTo(360 - shoulderW, torsoTopY);
+        ctx.quadraticCurveTo(360 - waistW * 1.15, (torsoTopY + hipY) * 0.5, 360 - waistW, hipY - 95);
+        ctx.lineTo(360 + waistW, hipY - 95);
+        ctx.quadraticCurveTo(360 + waistW * 1.15, (torsoTopY + hipY) * 0.5, 360 + shoulderW, torsoTopY);
+        ctx.closePath(); ctx.fill();
 
-        if (['dress', 'uniform', 'lace'].includes(outfit.cat) || ['ca6', 'ca7', 'sp7'].includes(outfit.id)) {
-          ctx.fillStyle = accent;
-          const skirtLen = outfit.cat === 'dress' ? 270 : 120;
-          ctx.beginPath();
-          ctx.moveTo(360 - waistW, 420);
-          ctx.lineTo(360 - hipW * (outfit.cat === 'dress' ? 1.85 : 1.35), 420 + skirtLen);
-          ctx.lineTo(360 + hipW * (outfit.cat === 'dress' ? 1.85 : 1.35), 420 + skirtLen);
-          ctx.lineTo(360 + waistW, 420);
-          ctx.closePath();
-          ctx.fill();
+        // 領口/裙襬透視位移
+        const collarShiftY = torsoTopY + pitchRatio * 14;
+        if (outfit.id === 'er1') {
+          ctx.fillStyle = '#312e81';
+          ctx.beginPath(); ctx.moveTo(360 - shoulderW * 0.58, collarShiftY); ctx.lineTo(360, collarShiftY + 48); ctx.lineTo(360 + shoulderW * 0.58, collarShiftY); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#3b1d2e';
+          ctx.beginPath(); ctx.moveTo(360 - waistW, hipY - 95); ctx.lineTo(360 - hipW * 1.38, hipY + 55); ctx.lineTo(360 + hipW * 1.38, hipY + 55); ctx.lineTo(360 + waistW, hipY - 95); ctx.closePath(); ctx.fill();
+        } else if (outfit.id === 'er2') {
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(360 - shoulderW, torsoTopY, shoulderW * 0.28, 155);
+          ctx.fillRect(360 + shoulderW * 0.72, torsoTopY, shoulderW * 0.28, 155);
+          ctx.fillRect(360 - hipW * 0.95, hipY - 95, hipW * 1.9, 145);
         }
 
-        ctx.fillStyle = '#e8c4a6';
-        ctx.beginPath();
-        ctx.ellipse(360, 165, 52 * (angleObj.id === 'side' ? 0.86 : 1), 64, 0, 0, Math.PI * 2);
-        ctx.fill();
+        // 頭部與臉部一致性合成
+        const headRx = Math.max(28, 52 * wScale);
+        const headRy = 64 * vScale;
+        ctx.fillStyle = isBack ? '#334155' : '#e8c4a6';
+        ctx.beginPath(); ctx.ellipse(360, headY, headRx, headRy, 0, 0, Math.PI * 2); ctx.fill();
 
-        if (STATE.faceDataUrl && angleObj.id !== 'back') {
+        if (STATE.faceDataUrl && !isBack) {
           const img = new Image();
           img.onload = () => {
             ctx.save();
             ctx.beginPath();
-            ctx.ellipse(360, 165, 50 * (angleObj.id === 'side' ? 0.82 : 1), 62, 0, 0, Math.PI * 2);
+            ctx.ellipse(360, headY, headRx, headRy + 2, 0, 0, Math.PI * 2);
             ctx.clip();
-            ctx.drawImage(img, 308, 102, 104, 126);
+            const offsetX = sinYaw * 24;
+            const scaleX = Math.max(0.5, wScale);
+            ctx.translate(360 + offsetX, headY);
+            ctx.scale(scaleX, vScale);
+            ctx.drawImage(img, -54, -68, 108, 136);
             ctx.restore();
-            drawLabelOverlay();
-            resolve(c.toDataURL('image/png'));
+            ctx.strokeStyle = STATE.lockFaceIdentity ? 'rgba(52, 211, 153, 0.55)' : 'rgba(148, 163, 184, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(360, headY, headRx, headRy + 2, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            drawLabelOverlay(); resolve(c.toDataURL('image/png'));
           };
           img.onerror = () => { drawLabelOverlay(); resolve(c.toDataURL('image/png')); };
           img.src = STATE.faceDataUrl;
           return;
         }
-
-        if (angleObj.id === 'back') {
-          ctx.fillStyle = '#1f1814';
-          ctx.beginPath();
-          ctx.ellipse(360, 178, 56, 76, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
         drawLabelOverlay();
         resolve(c.toDataURL('image/png'));
       });
     }
 
-    /**
-     * ============================================================================
-     * 6. 多引擎 AI 生成路由器 (Gemini / OpenAI / Local PC AI / Fallback)
-     * ============================================================================
-     */
-    async function generateWithGemini(prompt, cfg, faceDataUrl) {
-      if (!cfg.geminiKey) return { url: null, error: '尚未填寫 Gemini API Key' };
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
-      const parts = [{ text: prompt }];
-      if (faceDataUrl && faceDataUrl.startsWith('data:image/')) {
-        const mimeMatch = faceDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,/);
-        const mimeType = mimeMatch ? mimeMatch[1] : 'image/png';
-        const base64Data = faceDataUrl.split(',')[1];
-        if (base64Data) parts.push({ inlineData: { mimeType, data: base64Data } });
-      }
-      const res = await fetch(apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts }],
-          generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '3:4' } }
-        })
-      });
-      if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
-      const json = await res.json();
-      const imgPart = json?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
-      if (!imgPart) throw new Error('Gemini 未回傳影像資料');
-      return { url: `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`, provider: 'Gemini' };
-    }
-
-    async function generateWithOpenAI(prompt, cfg) {
-      if (!cfg.openaiKey) return { url: null, error: '尚未填寫 OpenAI API Key' };
-      const body = {
-        model: cfg.openaiModel,
-        prompt,
-        n: 1,
-        size: cfg.openaiModel === 'dall-e-3' ? '1024x1792' : '1024x1536'
-      };
-      const res = await fetch('https://api.openai.com/v1/images/generations', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${cfg.openaiKey}`
-        },
-        body: JSON.stringify(body)
-      });
-      if (!res.ok) throw new Error(`OpenAI HTTP ${res.status}`);
-      const json = await res.json();
-      const item = json?.data?.[0];
-      if (item?.b64_json) return { url: `data:image/png;base64,${item.b64_json}`, provider: 'OpenAI' };
-      if (item?.url) return { url: item.url, provider: 'OpenAI' };
-      throw new Error('OpenAI 未回傳影像資料');
-    }
-
-    async function generateWithLocalPC(prompt, cfg) {
-      if (!cfg.localUrl) return { url: null, error: '尚未填寫本機 AI 端點網址' };
-      const baseUrl = cfg.localUrl.replace(/\/+$/, '');
-      const headers = { 'Content-Type': 'application/json' };
-      if (cfg.localKey) headers['Authorization'] = `Bearer ${cfg.localKey}`;
-
-      if (cfg.localProtocol === 'sd_webui') {
-        const res = await fetch(`${baseUrl}/sdapi/v1/txt2img`, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({
-            prompt,
-            negative_prompt: 'lowres, bad anatomy, extra limbs, blurry, watermark, text',
-            width: 576,
-            height: 768,
-            steps: 24,
-            cfg_scale: 7
-          })
-        });
-        if (!res.ok) throw new Error(`SD WebUI HTTP ${res.status}`);
-        const json = await res.json();
-        const b64 = json?.images?.[0];
-        if (!b64) throw new Error('SD WebUI 未回傳影像資料');
-        return { url: b64.startsWith('data:') ? b64 : `data:image/png;base64,${b64}`, provider: '本機 AI' };
-      }
-
-      const payload = { prompt, n: 1, size: '768x1024' };
-      if (cfg.localModel) payload.model = cfg.localModel;
-      const res = await fetch(`${baseUrl}/v1/images/generations`, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`本機端點 HTTP ${res.status}`);
-      const json = await res.json();
-      const item = json?.data?.[0];
-      if (item?.b64_json) return { url: `data:image/png;base64,${item.b64_json}`, provider: '本機 AI' };
-      if (item?.url) return { url: item.url, provider: '本機 AI' };
-      throw new Error('本機端點未回傳影像資料');
-    }
-
-    async function dispatchGeneration(angleObj) {
+    async function dispatchGeneration(yaw, pitch) {
       const cfg = getConfig();
-      const prompt = buildLookbookPrompt(angleObj);
-
-      if (cfg.provider === 'canvas') {
-        return { url: null, error: '離線 Canvas 模式' };
-      }
-
+      const prompt = buildLookbookPrompt(yaw, pitch);
+      const contents = buildGeminiContents(prompt);
+      if (cfg.provider === 'canvas') return { url: null, error: '離線 Canvas 模式' };
       try {
-        if (cfg.provider === 'gemini') return await generateWithGemini(prompt, cfg, STATE.faceDataUrl);
-        if (cfg.provider === 'openai') return await generateWithOpenAI(prompt, cfg);
-        if (cfg.provider === 'local') return await generateWithLocalPC(prompt, cfg);
+        if (cfg.provider === 'gemini_preview') {
+          const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents, generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '3:4' } } })
+          });
+          if (!res.ok) throw new Error(`內建預覽僅限 Gemini 預覽框 (HTTP ${res.status})`);
+          const json = await res.json();
+          const part = json?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+          if (!part) throw new Error('未回傳影像');
+          return { url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`, provider: 'Gemini 內建預覽' };
+        }
+        if (cfg.provider === 'gemini') {
+          if (!cfg.geminiKey) return { url: null, error: '尚未填寫 Gemini API Key' };
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.geminiModel)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents, generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '3:4' } } })
+          });
+          if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+          const json = await res.json();
+          const part = json?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+          if (!part) throw new Error('未回傳影像');
+          return { url: `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`, provider: 'Gemini' };
+        }
+        if (cfg.provider === 'openai') {
+          if (!cfg.openaiKey) return { url: null, error: '尚未填寫 OpenAI API Key' };
+          const res = await fetch('https://api.openai.com/v1/images/generations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${cfg.openaiKey}` },
+            body: JSON.stringify({ model: cfg.openaiModel, prompt, seed: STATE.faceSeed, n: 1, size: cfg.openaiModel === 'dall-e-3' ? '1024x1792' : '1024x1536' })
+          });
+          if (!res.ok) throw new Error(`OpenAI HTTP ${res.status}`);
+          const json = await res.json();
+          const item = json?.data?.[0];
+          if (item?.b64_json) return { url: `data:image/png;base64,${item.b64_json}`, provider: 'OpenAI' };
+          if (item?.url) return { url: item.url, provider: 'OpenAI' };
+          throw new Error('未回傳影像');
+        }
+        if (cfg.provider === 'local') {
+          if (!cfg.localUrl) return { url: null, error: '尚未填寫本機端點網址' };
+          const baseUrl = cfg.localUrl.replace(/\/+$/, '');
+          const headers = { 'Content-Type': 'application/json' };
+          if (cfg.localKey) headers.Authorization = `Bearer ${cfg.localKey}`;
+          const res = cfg.localProtocol === 'sd_webui'
+            ? await fetch(`${baseUrl}/sdapi/v1/txt2img`, { method: 'POST', headers, body: JSON.stringify({ prompt, width: 576, height: 768, steps: 20, seed: STATE.faceSeed }) })
+            : await fetch(`${baseUrl}/v1/images/generations`, { method: 'POST', headers, body: JSON.stringify({ prompt, seed: STATE.faceSeed, n: 1, size: '768x1024' }) });
+          if (!res.ok) throw new Error(`本機端點 HTTP ${res.status}`);
+          const json = await res.json();
+          const b64 = json?.images?.[0] || json?.data?.[0]?.b64_json;
+          const url = json?.data?.[0]?.url;
+          if (b64) return { url: b64.startsWith('data:') ? b64 : `data:image/png;base64,${b64}`, provider: '本機 AI' };
+          if (url) return { url, provider: '本機 AI' };
+          throw new Error('未回傳影像');
+        }
       } catch (err) {
-        return { url: null, error: err.message || '連線失敗或受 CORS 阻擋' };
+        return { url: null, error: err?.message || '連線失敗' };
       }
       return { url: null, error: '未知引擎' };
     }
@@ -1143,6 +1295,26 @@
       img.src = url;
     }
 
+    function renderHistory() {
+      const strip = document.getElementById('history-strip');
+      if (!strip) return;
+      if (STATE.history.length === 0) {
+        strip.innerHTML = '<span class="text-[10px] text-slate-500">尚無紀錄</span>';
+        return;
+      }
+      strip.innerHTML = STATE.history.map((h, i) => `
+        <button type="button" data-hidx="${i}" title="${h.label}" class="history-item shrink-0 w-10 h-12 rounded-lg overflow-hidden border border-white/15 hover:border-blue-400">
+          <img src="${h.url}" alt="${h.label}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+      strip.querySelectorAll('.history-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = STATE.history[Number(btn.dataset.hidx)];
+          if (item) { showStageImage(item.url); showToast(`已檢視：${item.label}`); }
+        });
+      });
+    }
+
     function pushHistory(url, label) {
       if (!url) return;
       STATE.history.unshift({ url, label, ts: Date.now() });
@@ -1150,86 +1322,93 @@
       renderHistory();
     }
 
-    async function generateAngleImage(angleId, silent = false) {
-      const angleObj = ANGLES.find(a => a.id === angleId) || ANGLES[0];
-      if (!silent) setLoading(true, `正在生成「${angleObj.label}」穿搭照...`);
+    function syncCameraUI() {
+      const y = normalizeYaw(STATE.yaw);
+      const p = clampPitch(STATE.pitch);
+      STATE.yaw = y;
+      STATE.pitch = p;
+      const yawSlider = document.getElementById('yaw-slider');
+      const pitchSlider = document.getElementById('pitch-slider');
+      const yawLabel = document.getElementById('yaw-label');
+      const pitchLabel = document.getElementById('pitch-label');
+      if (yawSlider) yawSlider.value = y;
+      if (pitchSlider) pitchSlider.value = p;
+      if (yawLabel) yawLabel.textContent = `${describeYaw(y)} · ${y}°`;
+      if (pitchLabel) pitchLabel.textContent = describePitch(p);
 
-      const res = await dispatchGeneration(angleObj);
-      let finalUrl = res.url;
-      let usedFallback = false;
+      document.querySelectorAll('.quick-view-btn').forEach(btn => {
+        const by = Number(btn.dataset.yaw);
+        const bp = Number(btn.dataset.pitch);
+        const isMatch = Math.abs(by - y) <= 6 && Math.abs(bp - p) <= 4;
+        btn.classList.toggle('chip-active', isMatch);
+      });
+    }
 
-      if (!finalUrl) {
-        finalUrl = await renderFallbackStudioImage(angleObj);
-        usedFallback = true;
-      }
+    async function refreshCanvasView(silent = false) {
+      const key = `${STATE.outfitId}|${STATE.colorId}|${STATE.yaw}|${STATE.pitch}|${STATE.faceLockId}|${STATE.lockFaceIdentity}|${STATE.bust}|${STATE.waist}|${STATE.hips}|${STATE.fullness}`;
+      const url = STATE.viewCache[key] || await renderFallbackStudioImage(STATE.yaw, STATE.pitch);
+      STATE.viewCache[key] = url;
+      showStageImage(url);
+      if (!silent) syncCameraUI();
+      return url;
+    }
 
-      STATE.angleImages[angleObj.id] = finalUrl;
-      if (angleObj.id === STATE.angle) showStageImage(finalUrl);
-
+    async function generateCurrentView(silent = false) {
+      const y = STATE.yaw;
+      const p = STATE.pitch;
+      if (!silent) setLoading(true, `正在生成 ${describeYaw(y)} ${y}° / ${describePitch(p)} 穿搭照...`);
+      const res = await dispatchGeneration(y, p);
+      const finalUrl = res.url || await renderFallbackStudioImage(y, p);
+      const key = `${STATE.outfitId}|${STATE.colorId}|${y}|${p}|${STATE.faceLockId}|${STATE.lockFaceIdentity}|${STATE.bust}|${STATE.waist}|${STATE.hips}|${STATE.fullness}`;
+      STATE.viewCache[key] = finalUrl;
+      showStageImage(finalUrl);
       if (!silent) {
-        pushHistory(finalUrl, `${getActiveOutfit().name} · ${angleObj.label}`);
+        pushHistory(finalUrl, `${getActiveOutfit().name} · ${describeYaw(y)} ${y}° ${describePitch(p)}`);
         setLoading(false);
-        if (usedFallback) {
-          showToast(`已切換本地 Canvas 預覽（${res.error}）`);
-        } else {
-          showToast(`✨ ${res.provider} 已生成「${angleObj.label}」寫實穿搭照！`);
-        }
+        showToast(res.url ? `${res.provider} 已生成球面視角穿搭照` : `已使用離線 Canvas 預覽（${res.error}）`);
       }
       return finalUrl;
     }
 
     async function generate360Set() {
       if (STATE.isGenerating) return;
-      for (let i = 0; i < ANGLES.length; i++) {
-        const a = ANGLES[i];
-        setLoading(true, `正在連拍 360° 四角度 (${i + 1}/4 ${a.label})...`);
-        await generateAngleImage(a.id, true);
+      for (let i = 0; i < BURST_ANGLES.length; i++) {
+        const shot = BURST_ANGLES[i];
+        STATE.yaw = shot.yaw;
+        STATE.pitch = shot.pitch;
+        syncCameraUI();
+        setLoading(true, `正在連拍 360° (${i + 1}/4 ${shot.label} · ${shot.yaw}° / ${shot.pitch}°)...`);
+        await generateCurrentView(true);
       }
-      STATE.angle = 'front';
-      syncAngleUI(0);
-      showStageImage(STATE.angleImages.front);
-      pushHistory(STATE.angleImages.front, `${getActiveOutfit().name} · 360° 四角度`);
+      STATE.yaw = 0;
+      STATE.pitch = 0;
+      syncCameraUI();
+      const frontUrl = await refreshCanvasView(true);
+      pushHistory(frontUrl, `${getActiveOutfit().name} · 360° 球面連拍`);
       setLoading(false);
-      showToast('360° 四角度已完成！現在可左右滑動旋轉檢視');
+      showToast('360° 四角度球面連拍完成');
     }
 
-    /**
-     * ============================================================================
-     * 7. UI 渲染函式
-     * ============================================================================
-     */
     function updateHUD() {
-      const statsEl = document.getElementById('hud-stats');
-      const outfitTextEl = document.getElementById('hud-outfit-text');
-      const colorDotEl = document.getElementById('hud-color-dot');
-      const cupEl = document.getElementById('val-cup');
-      if (statsEl) statsEl.textContent = `${STATE.height} cm · ${STATE.cup} Cup · ${STATE.bust}/${STATE.waist}/${STATE.hips}`;
-      if (outfitTextEl) outfitTextEl.textContent = `${getActiveOutfit().name} · ${getActiveColor().name}`;
-      if (colorDotEl) colorDotEl.style.backgroundColor = getActiveColor().hex;
-      if (cupEl) cupEl.textContent = `${STATE.cup} Cup`;
-    }
-
-    function syncAngleUI(degOverride = null) {
-      const angleObj = getActiveAngle();
-      const deg = degOverride !== null ? degOverride : angleObj.deg;
-      const slider = document.getElementById('turntable-slider');
-      const label = document.getElementById('turntable-label');
-      if (slider) slider.value = deg;
-      if (label) label.textContent = `${angleObj.label} (${deg}°)`;
-      document.querySelectorAll('.angle-btn').forEach(btn => {
-        btn.classList.toggle('chip-active', btn.dataset.angle === STATE.angle);
-      });
+      const outfit = getActiveOutfit();
+      const color = getActiveColor();
+      document.getElementById('hud-stats').textContent = `${STATE.height} cm · ${STATE.cup} Cup · ${STATE.bust}/${STATE.waist}/${STATE.hips}`;
+      document.getElementById('hud-outfit-text').textContent = outfit.lockedColor ? `${outfit.name} · 官方配色` : `${outfit.name} · ${color.name}`;
+      document.getElementById('hud-color-dot').style.backgroundColor = outfit.lockedColor ? (outfit.lockedHex || '#f8fafc') : color.hex;
+      document.getElementById('val-cup').textContent = `${STATE.cup} Cup`;
     }
 
     function renderCategories() {
       const wrap = document.getElementById('category-pills');
       if (!wrap) return;
-      wrap.innerHTML = CATEGORIES.map(c => `
-        <button type="button" data-cat="${c.id}" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition ${
-          STATE.category === c.id ? 'chip-active' : 'bg-slate-900/70 border-white/10 text-slate-300 hover:border-white/30'
-        }">${c.name}</button>
-      `).join('');
-
+      wrap.innerHTML = CATEGORIES.map(c => {
+        const count = c.id === 'all' ? OUTFITS.length : OUTFITS.filter(o => o.cat === c.id).length;
+        const active = STATE.category === c.id;
+        const cls = c.special && !active
+          ? 'bg-orange-500/15 border-orange-400/45 text-orange-200 hover:border-orange-300'
+          : 'bg-slate-900/70 border-white/10 text-slate-300 hover:border-white/30';
+        return `<button type="button" data-cat="${c.id}" class="cat-btn shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition ${active ? 'chip-active' : cls}">${c.name} (${count})</button>`;
+      }).join('');
       wrap.querySelectorAll('.cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           STATE.category = btn.dataset.cat;
@@ -1240,23 +1419,30 @@
     }
 
     function renderColors() {
+      const box = document.getElementById('color-palette-box');
+      const lockBadge = document.getElementById('school-lock-badge');
       const familyWrap = document.getElementById('color-family-pills');
       const wrap = document.getElementById('color-swatches');
+      const outfit = getActiveOutfit();
       const activeObj = getActiveColor();
+      const isLocked = Boolean(outfit.lockedColor);
 
-      document.getElementById('active-color-dot').style.backgroundColor = activeObj.hex;
-      document.getElementById('active-color-name').textContent = activeObj.name;
-      document.getElementById('active-color-hex').textContent = activeObj.id === 'default' ? 'AUTO' : activeObj.hex.toUpperCase();
+      if (box) box.classList.toggle('opacity-60', isLocked);
+      if (lockBadge) lockBadge.classList.toggle('hidden', !isLocked);
+
+      document.getElementById('active-color-dot').style.backgroundColor = isLocked ? (outfit.lockedHex || '#f8fafc') : activeObj.hex;
+      document.getElementById('active-color-name').textContent = isLocked ? (outfit.lockedColorLabel || '官方配色') : activeObj.name;
+      document.getElementById('active-color-hex').textContent = isLocked ? 'LOCKED' : (activeObj.id === 'default' ? 'AUTO' : activeObj.hex.toUpperCase());
 
       if (familyWrap) {
         familyWrap.innerHTML = COLOR_FAMILIES.map(f => `
-          <button type="button" data-cfamily="${f.id}" class="cfamily-btn shrink-0 px-2 py-0.5 rounded-md text-[10px] font-medium border transition ${
+          <button type="button" data-cfamily="${f.id}" ${isLocked ? 'disabled' : ''} class="cfamily-btn shrink-0 px-2 py-0.5 rounded-md text-[10px] font-medium border transition ${
             STATE.colorFamily === f.id ? 'bg-blue-500/25 border-blue-400 text-blue-200' : 'bg-slate-900/70 border-white/10 text-slate-400 hover:text-slate-200'
           }">${f.name}</button>
         `).join('');
-
         familyWrap.querySelectorAll('.cfamily-btn').forEach(btn => {
           btn.addEventListener('click', () => {
+            if (isLocked) return;
             STATE.colorFamily = btn.dataset.cfamily;
             renderColors();
           });
@@ -1272,11 +1458,11 @@
       });
 
       wrap.innerHTML = [COLORS[0], ...filtered].map(c => {
-        const selected = STATE.colorId === c.id;
+        const selected = !isLocked && STATE.colorId === c.id;
         return `
-          <button type="button" data-color="${c.id}" role="option" aria-selected="${selected}" title="${c.name} (${c.hex})" class="swatch-btn aspect-square w-full rounded-md border transition flex items-center justify-center ${
+          <button type="button" data-color="${c.id}" ${isLocked ? 'disabled' : ''} role="option" aria-selected="${selected}" title="${c.name} (${c.hex})" class="swatch-btn aspect-square w-full rounded-md border transition flex items-center justify-center ${
             selected ? 'border-white scale-105 ring-2 ring-blue-500 z-10' : 'border-white/20 hover:scale-110 hover:border-white/70'
-          }" style="background-color:${c.hex}">
+          } ${isLocked ? 'cursor-not-allowed' : ''}" style="background-color:${c.hex}">
             ${c.id === 'default' ? '<span class="text-[8px] font-bold text-slate-900 bg-white/90 px-0.5 rounded">原</span>' : ''}
           </button>
         `;
@@ -1284,13 +1470,11 @@
 
       wrap.querySelectorAll('.swatch-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
+          if (getActiveOutfit().lockedColor) { showToast('此校服已鎖定官方配色'); return; }
           STATE.colorId = btn.dataset.color;
           renderColors();
           updateHUD();
-          const preview = await renderFallbackStudioImage(getActiveAngle());
-          STATE.angleImages[STATE.angle] = preview;
-          showStageImage(preview);
-          showToast(`已套用顏色：${getActiveColor().name}`);
+          await refreshCanvasView();
         });
       });
     }
@@ -1298,7 +1482,21 @@
     function renderOutfits() {
       const grid = document.getElementById('outfit-grid');
       if (!grid) return;
-      const items = STATE.category === 'all' ? OUTFITS : OUTFITS.filter(o => o.cat === STATE.category);
+      const q = (STATE.outfitSearch || '').trim().toLowerCase();
+      const catNameMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c.name]));
+      const items = (STATE.category === 'all' ? OUTFITS : OUTFITS.filter(o => o.cat === STATE.category)).filter(item => {
+        if (!q) return true;
+        const catLabel = (catNameMap[item.cat] || '').toLowerCase();
+        return item.name.toLowerCase().includes(q)
+          || item.code.toLowerCase().includes(q)
+          || item.tag.toLowerCase().includes(q)
+          || item.desc.toLowerCase().includes(q)
+          || catLabel.includes(q);
+      });
+      if (items.length === 0) {
+        grid.innerHTML = '<div class="col-span-full py-10 text-center text-xs text-slate-400">找不到符合關鍵字的服裝</div>';
+        return;
+      }
       grid.innerHTML = items.map(item => {
         const active = item.id === STATE.outfitId;
         return `
@@ -1306,10 +1504,14 @@
             active ? 'card-active' : 'bg-slate-950/45 border-white/10 hover:border-white/30'
           }">
             <div class="flex items-center justify-between gap-1">
-              <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-400/25 text-blue-200 truncate">${item.tag}</span>
-              ${active ? '<span class="w-2 h-2 rounded-full bg-blue-400"></span>' : ''}
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-200 shrink-0">${item.code}</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded-full ${item.lockedColor ? 'bg-orange-500/20 border border-orange-400/35 text-orange-200' : 'bg-blue-500/15 border border-blue-400/25 text-blue-200'} truncate">${item.tag}</span>
+              </div>
+              ${active ? '<span class="w-2 h-2 rounded-full bg-blue-400 shrink-0"></span>' : ''}
             </div>
             <div class="text-xs font-bold text-slate-100 leading-snug">${item.name}</div>
+            <div class="text-[10px] text-slate-400 leading-tight truncate">${item.desc}</div>
           </button>
         `;
       }).join('');
@@ -1318,73 +1520,33 @@
         btn.addEventListener('click', async () => {
           STATE.outfitId = btn.dataset.outfit;
           renderOutfits();
+          renderColors();
           updateHUD();
-          const preview = await renderFallbackStudioImage(getActiveAngle());
-          STATE.angleImages[STATE.angle] = preview;
-          showStageImage(preview);
-          showToast(`已切換服裝：${getActiveOutfit().name}`);
+          await refreshCanvasView();
         });
       });
     }
 
-    function renderHistory() {
-      const strip = document.getElementById('history-strip');
-      if (!strip) return;
-      if (STATE.history.length === 0) {
-        strip.innerHTML = '<span class="text-[10px] text-slate-500">尚無紀錄，點擊生成即可保留</span>';
-        return;
-      }
-      strip.innerHTML = STATE.history.map((h, idx) => `
-        <button type="button" data-hidx="${idx}" title="${h.label}" class="history-item shrink-0 w-10 h-12 rounded-lg overflow-hidden border border-white/15 hover:border-blue-400 transition">
-          <img src="${h.url}" alt="${h.label}" class="w-full h-full object-cover" />
-        </button>
-      `).join('');
-      strip.querySelectorAll('.history-item').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const item = STATE.history[Number(btn.dataset.hidx)];
-          if (item) { showStageImage(item.url); showToast(`已檢視：${item.label}`); }
-        });
-      });
-    }
-
-    /**
-     * ============================================================================
-     * 8. 臉部裁切與五官對齊
-     * ============================================================================
-     */
     let rawImg = null, cropX = 0, cropY = 0, cropZoom = 1.0, isPanningCrop = false, panStartX = 0, panStartY = 0;
 
     function drawFacePreview() {
       const pc = document.getElementById('face-preview-canvas');
       if (!pc) return;
       const pctx = pc.getContext('2d');
-      pctx.fillStyle = '#090b10';
-      pctx.fillRect(0, 0, pc.width, pc.height);
-
-      const renderGrid = () => {
+      pctx.fillStyle = '#090b10'; pctx.fillRect(0, 0, pc.width, pc.height);
+      const drawGrid = () => {
         if (!STATE.showAlignGrid) return;
-        pctx.save();
-        pctx.strokeStyle = 'rgba(96, 165, 250, 0.72)';
-        pctx.lineWidth = 1.2;
-        pctx.beginPath();
-        pctx.ellipse(90, 110, 56, 74, 0, 0, Math.PI * 2);
-        pctx.moveTo(90, 16); pctx.lineTo(90, 204);
-        pctx.moveTo(22, 92); pctx.lineTo(158, 92);
-        pctx.moveTo(46, 148); pctx.lineTo(134, 148);
-        pctx.stroke();
-        pctx.restore();
+        pctx.save(); pctx.strokeStyle = 'rgba(96, 165, 250, 0.72)'; pctx.lineWidth = 1.2;
+        pctx.beginPath(); pctx.ellipse(90, 110, 56, 74, 0, 0, Math.PI * 2); pctx.stroke(); pctx.restore();
       };
-
       if (STATE.faceDataUrl) {
         const img = new Image();
-        img.onload = () => { pctx.drawImage(img, 0, 0, pc.width, pc.height); renderGrid(); };
+        img.onload = () => { pctx.drawImage(img, 0, 0, pc.width, pc.height); drawGrid(); };
         img.src = STATE.faceDataUrl;
       } else {
-        pctx.fillStyle = '#64748b';
-        pctx.font = 'bold 12px "Noto Sans TC", sans-serif';
-        pctx.textAlign = 'center';
+        pctx.fillStyle = '#64748b'; pctx.font = 'bold 12px "Noto Sans TC", sans-serif'; pctx.textAlign = 'center';
         pctx.fillText('尚未上傳照片', pc.width / 2, pc.height / 2 + 5);
-        renderGrid();
+        drawGrid();
       }
     }
 
@@ -1400,17 +1562,10 @@
         cctx.drawImage(rawImg, cw / 2 - dw / 2 + cropX, ch / 2 - dh / 2 + cropY, dw, dh);
       }
       cctx.save();
-      cctx.fillStyle = 'rgba(0,0,0,0.58)';
-      cctx.beginPath();
-      cctx.rect(0, 0, cw, ch);
-      cctx.ellipse(cw / 2, ch / 2, 82, 102, 0, 0, Math.PI * 2, true);
-      cctx.fill('evenodd');
-      cctx.strokeStyle = '#3b82f6';
-      cctx.lineWidth = 2;
-      cctx.setLineDash([5, 4]);
-      cctx.beginPath();
-      cctx.ellipse(cw / 2, ch / 2, 82, 102, 0, 0, Math.PI * 2);
-      cctx.stroke();
+      cctx.fillStyle = 'rgba(0,0,0,0.58)'; cctx.beginPath(); cctx.rect(0, 0, cw, ch);
+      cctx.ellipse(cw / 2, ch / 2, 82, 102, 0, 0, Math.PI * 2, true); cctx.fill('evenodd');
+      cctx.strokeStyle = '#3b82f6'; cctx.lineWidth = 2; cctx.setLineDash([5, 4]);
+      cctx.beginPath(); cctx.ellipse(cw / 2, ch / 2, 82, 102, 0, 0, Math.PI * 2); cctx.stroke();
       cctx.restore();
     }
 
@@ -1421,12 +1576,10 @@
         const img = new Image();
         img.onload = () => {
           rawImg = img; cropX = 0; cropY = 0; cropZoom = 1.0;
-          const zoomSlider = document.getElementById('slider-crop-zoom');
-          if (zoomSlider) zoomSlider.value = 100;
+          document.getElementById('slider-crop-zoom').value = 100;
           document.getElementById('val-crop-zoom').textContent = '100%';
           const modal = document.getElementById('crop-modal');
-          modal?.classList.remove('hidden');
-          modal?.classList.add('flex');
+          modal?.classList.remove('hidden', 'pointer-events-none'); modal?.classList.add('flex');
           drawCropCanvas();
         };
         img.src = ev.target.result;
@@ -1434,11 +1587,6 @@
       reader.readAsDataURL(file);
     }
 
-    /**
-     * ============================================================================
-     * 9. 事件綁定
-     * ============================================================================
-     */
     function wireEvents() {
       const engineModal = document.getElementById('engine-modal');
       const testBox = document.getElementById('test-result-box');
@@ -1458,21 +1606,13 @@
         if (testBox) { testBox.classList.add('hidden'); testBox.textContent = ''; }
       };
 
-      const openEngineModal = () => {
-        loadSettingsIntoModal();
-        engineModal?.classList.remove('hidden');
-        engineModal?.classList.add('flex');
-      };
-      const closeEngineModal = () => {
-        engineModal?.classList.add('hidden');
-        engineModal?.classList.remove('flex');
-      };
+      const openEngineModal = () => { loadSettingsIntoModal(); engineModal?.classList.remove('hidden', 'pointer-events-none'); engineModal?.classList.add('flex'); };
+      const closeEngineModal = () => { engineModal?.classList.add('hidden', 'pointer-events-none'); engineModal?.classList.remove('flex'); };
 
       document.getElementById('btn-open-engine-modal')?.addEventListener('click', openEngineModal);
       document.getElementById('btn-banner-open-settings')?.addEventListener('click', openEngineModal);
       document.getElementById('btn-engine-modal-close')?.addEventListener('click', closeEngineModal);
 
-      // Modal 內部頁籤切換
       document.querySelectorAll('.mtab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.mtab-btn').forEach(b => b.classList.remove('modal-tab-active'));
@@ -1482,7 +1622,6 @@
         });
       });
 
-      // 顯示 / 隱藏密碼
       document.querySelectorAll('.pwd-toggle').forEach(btn => {
         btn.addEventListener('click', () => {
           const target = document.getElementById(btn.dataset.togglePwd);
@@ -1493,36 +1632,31 @@
         });
       });
 
-      // 儲存設定
       document.getElementById('btn-save-engine-settings')?.addEventListener('click', () => {
-        const provider = document.querySelector('input[name="active-provider"]:checked')?.value || 'canvas';
-        try {
-          localStorage.setItem(STORAGE_KEYS.activeProvider, provider);
-          localStorage.setItem(STORAGE_KEYS.geminiKey, document.getElementById('input-gemini-key').value.trim());
-          localStorage.setItem(STORAGE_KEYS.geminiModel, document.getElementById('select-gemini-model').value);
-          localStorage.setItem(STORAGE_KEYS.openaiKey, document.getElementById('input-openai-key').value.trim());
-          localStorage.setItem(STORAGE_KEYS.openaiModel, document.getElementById('select-openai-model').value);
-          localStorage.setItem(STORAGE_KEYS.localProtocol, document.getElementById('select-local-protocol').value);
-          localStorage.setItem(STORAGE_KEYS.localUrl, document.getElementById('input-local-url').value.trim());
-          localStorage.setItem(STORAGE_KEYS.localModel, document.getElementById('input-local-model').value.trim());
-          localStorage.setItem(STORAGE_KEYS.localKey, document.getElementById('input-local-key').value.trim());
-          updateProviderStatusUI();
-          closeEngineModal();
-          showToast('已儲存 AI 引擎設定（僅存於本機瀏覽器）');
-        } catch {
-          showToast('無法寫入 localStorage，請檢查瀏覽器隱私設定');
-        }
+        const provider = document.querySelector('input[name="active-provider"]:checked')?.value || DEFAULT_CONFIG.provider;
+        const result = saveConfig({
+          provider,
+          geminiKey: document.getElementById('input-gemini-key').value.trim(),
+          geminiModel: document.getElementById('select-gemini-model').value,
+          openaiKey: document.getElementById('input-openai-key').value.trim(),
+          openaiModel: document.getElementById('select-openai-model').value,
+          localProtocol: document.getElementById('select-local-protocol').value,
+          localUrl: document.getElementById('input-local-url').value.trim(),
+          localModel: document.getElementById('input-local-model').value.trim(),
+          localKey: document.getElementById('input-local-key').value.trim()
+        });
+        updateProviderStatusUI();
+        closeEngineModal();
+        showToast(result.persisted ? '已儲存 AI 引擎設定' : '已套用設定（目前使用記憶體暫存）');
       });
 
-      // 清除全部金鑰
       document.getElementById('btn-clear-all-keys')?.addEventListener('click', () => {
-        Object.values(STORAGE_KEYS).forEach(k => { try { localStorage.removeItem(k); } catch {} });
+        clearConfig();
         loadSettingsIntoModal();
         updateProviderStatusUI();
-        showToast('已清除全部本機金鑰與端點設定');
+        showToast('已清除全部設定');
       });
 
-      // 測試連線
       document.getElementById('btn-test-connection')?.addEventListener('click', async () => {
         const showTest = (ok, msg) => {
           if (!testBox) return;
@@ -1532,52 +1666,38 @@
           testBox.textContent = msg;
           testBox.classList.remove('hidden');
         };
-
-        const provider = document.querySelector('input[name="active-provider"]:checked')?.value || 'canvas';
-        if (provider === 'canvas') {
-          showTest(true, '離線 Canvas 模式不需連線，隨時可即時預覽。');
+        const provider = document.querySelector('input[name="active-provider"]:checked')?.value || DEFAULT_CONFIG.provider;
+        if (provider === 'canvas' || provider === 'gemini_preview') {
+          showTest(true, '此模式不需額外 API Key，可直接使用。');
           return;
         }
         if (provider === 'gemini') {
           const k = document.getElementById('input-gemini-key').value.trim();
-          if (!k) { showTest(false, '請先填入 Gemini API Key 再測試。'); return; }
-          showTest(true, '正在測試 Gemini 連線...');
+          if (!k) { showTest(false, '請先填入 Gemini API Key'); return; }
           try {
             const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(k)}`);
-            showTest(r.ok, r.ok ? 'Gemini API 連線成功！' : `Gemini 回應錯誤（HTTP ${r.status}），請檢查金鑰是否正確。`);
-          } catch (e) {
-            showTest(false, `Gemini 連線失敗：${e.message}`);
-          }
+            showTest(r.ok, r.ok ? 'Gemini API 連線成功！' : `HTTP ${r.status}`);
+          } catch (e) { showTest(false, e.message); }
           return;
         }
         if (provider === 'openai') {
           const k = document.getElementById('input-openai-key').value.trim();
-          if (!k) { showTest(false, '請先填入 OpenAI API Key 再測試。'); return; }
-          showTest(true, '正在測試 OpenAI 連線...');
+          if (!k) { showTest(false, '請先填入 OpenAI API Key'); return; }
           try {
             const r = await fetch('https://api.openai.com/v1/models', { headers: { Authorization: `Bearer ${k}` } });
-            showTest(r.ok, r.ok ? 'OpenAI API 連線成功！' : `OpenAI 回應錯誤（HTTP ${r.status}）。`);
-          } catch (e) {
-            showTest(false, `OpenAI 連線失敗（可能受瀏覽器 CORS 限制）：${e.message}`);
-          }
+            showTest(r.ok, r.ok ? 'OpenAI API 連線成功！' : `HTTP ${r.status}`);
+          } catch (e) { showTest(false, e.message); }
           return;
         }
-        if (provider === 'local') {
-          const rawUrl = document.getElementById('input-local-url').value.trim().replace(/\/+$/, '');
-          if (!rawUrl) { showTest(false, '請先填寫本機 AI 端點網址再測試。'); return; }
-          const proto = document.getElementById('select-local-protocol').value;
-          const testUrl = proto === 'sd_webui' ? `${rawUrl}/sdapi/v1/sd-models` : `${rawUrl}/v1/models`;
-          showTest(true, '正在測試本機端點連線...');
-          try {
-            const r = await fetch(testUrl);
-            showTest(r.ok, r.ok ? '本機 AI 端點連線成功！' : `端點回應 HTTP ${r.status}，請確認協定與服務狀態。`);
-          } catch (e) {
-            showTest(false, `無法連線本機端點（請確認 CORS 設定或是否為 HTTPS 混用 HTTP）：${e.message}`);
-          }
-        }
+        const rawUrl = document.getElementById('input-local-url').value.trim().replace(/\/+$/, '');
+        if (!rawUrl) { showTest(false, '請先填寫本機端點網址'); return; }
+        const proto = document.getElementById('select-local-protocol').value;
+        try {
+          const r = await fetch(proto === 'sd_webui' ? `${rawUrl}/sdapi/v1/sd-models` : `${rawUrl}/v1/models`);
+          showTest(r.ok, r.ok ? '本機 AI 端點連線成功！' : `HTTP ${r.status}`);
+        } catch (e) { showTest(false, e.message); }
       });
 
-      // 主分頁切換
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('tab-active'));
@@ -1587,110 +1707,113 @@
         });
       });
 
-      // 顏色搜尋
-      document.getElementById('color-search-input')?.addEventListener('input', e => {
-        STATE.colorSearch = e.target.value || '';
-        renderColors();
-      });
+      document.getElementById('outfit-search-input')?.addEventListener('input', e => { STATE.outfitSearch = e.target.value || ''; renderOutfits(); });
+      document.getElementById('color-search-input')?.addEventListener('input', e => { STATE.colorSearch = e.target.value || ''; renderColors(); });
 
-      // 角度按鈕
-      document.querySelectorAll('.angle-btn').forEach(btn => {
+      // 快速視角按鈕
+      document.querySelectorAll('.quick-view-btn').forEach(btn => {
         btn.addEventListener('click', async () => {
-          STATE.angle = btn.dataset.angle;
-          syncAngleUI();
-          if (STATE.angleImages[STATE.angle]) showStageImage(STATE.angleImages[STATE.angle]);
-          else {
-            const p = await renderFallbackStudioImage(getActiveAngle());
-            STATE.angleImages[STATE.angle] = p;
-            showStageImage(p);
-          }
+          STATE.yaw = normalizeYaw(btn.dataset.yaw);
+          STATE.pitch = clampPitch(btn.dataset.pitch);
+          syncCameraUI();
+          await refreshCanvasView();
         });
       });
 
-      // 360° 拉桿與拖曳旋轉
-      const ttSlider = document.getElementById('turntable-slider');
-      ttSlider?.addEventListener('input', async e => {
-        const deg = Number(e.target.value);
-        const mapped = angleFromSliderDeg(deg);
-        const changed = mapped.id !== STATE.angle;
-        STATE.angle = mapped.id;
-        syncAngleUI(deg);
-        if (changed) {
-          if (STATE.angleImages[STATE.angle]) showStageImage(STATE.angleImages[STATE.angle]);
-          else {
-            const p = await renderFallbackStudioImage(mapped);
-            STATE.angleImages[STATE.angle] = p;
-            showStageImage(p);
-          }
+      document.getElementById('btn-pitch-up')?.addEventListener('click', async () => {
+        STATE.pitch = clampPitch(STATE.pitch + 10);
+        syncCameraUI();
+        await refreshCanvasView();
+      });
+
+      document.getElementById('btn-pitch-down')?.addEventListener('click', async () => {
+        STATE.pitch = clampPitch(STATE.pitch - 10);
+        syncCameraUI();
+        await refreshCanvasView();
+      });
+
+      document.getElementById('btn-camera-reset')?.addEventListener('click', async () => {
+        STATE.yaw = 0;
+        STATE.pitch = 0;
+        syncCameraUI();
+        await refreshCanvasView();
+        showToast('已重設為正面平視 (0°, 0°)');
+      });
+
+      // 雙軸滑桿（Yaw 0-360, Pitch -35..+35）
+      document.getElementById('yaw-slider')?.addEventListener('input', async e => {
+        STATE.yaw = normalizeYaw(e.target.value);
+        syncCameraUI();
+        await refreshCanvasView(true);
+      });
+
+      document.getElementById('pitch-slider')?.addEventListener('input', async e => {
+        STATE.pitch = clampPitch(e.target.value);
+        syncCameraUI();
+        await refreshCanvasView(true);
+      });
+
+      // 舞台球面拖曳（水平 360° + 垂直俯仰 -35° ~ +35°）
+      const viewport = document.getElementById('stage-viewport');
+      let isOrbiting = false, orbitStartX = 0, orbitStartY = 0, orbitBaseYaw = 0, orbitBasePitch = 0, orbitFrame = 0;
+      viewport?.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        isOrbiting = true;
+        orbitStartX = e.clientX;
+        orbitStartY = e.clientY;
+        orbitBaseYaw = STATE.yaw;
+        orbitBasePitch = STATE.pitch;
+        viewport.setPointerCapture?.(e.pointerId);
+      });
+      viewport?.addEventListener('pointermove', e => {
+        if (!isOrbiting) return;
+        const dx = e.clientX - orbitStartX;
+        const dy = e.clientY - orbitStartY;
+        STATE.yaw = normalizeYaw(orbitBaseYaw - dx * 0.65);
+        STATE.pitch = clampPitch(orbitBasePitch + dy * 0.28);
+        syncCameraUI();
+        if (!orbitFrame) {
+          orbitFrame = requestAnimationFrame(async () => {
+            orbitFrame = 0;
+            await refreshCanvasView(true);
+          });
         }
       });
+      const endOrbit = () => { isOrbiting = false; };
+      viewport?.addEventListener('pointerup', endOrbit);
+      viewport?.addEventListener('pointercancel', endOrbit);
 
-      const vp = document.getElementById('stage-viewport');
-      if (vp && ttSlider) {
-        let dragStartX = null, dragStartDeg = 0;
-        vp.addEventListener('pointerdown', e => {
-          if (e.target.closest('button')) return;
-          dragStartX = e.clientX;
-          dragStartDeg = Number(ttSlider.value || 0);
-        });
-        vp.addEventListener('pointermove', e => {
-          if (dragStartX === null) return;
-          const nextDeg = Math.max(0, Math.min(170, Math.round(dragStartDeg + (e.clientX - dragStartX) * 0.6)));
-          ttSlider.value = nextDeg;
-          ttSlider.dispatchEvent(new Event('input'));
-        });
-        const endDrag = () => { dragStartX = null; };
-        vp.addEventListener('pointerup', endDrag);
-        vp.addEventListener('pointercancel', endDrag);
-      }
-
-      // 生成按鈕
-      document.getElementById('btn-generate-single')?.addEventListener('click', () => {
-        if (!STATE.isGenerating) generateAngleImage(STATE.angle, false);
-      });
-      document.getElementById('btn-generate-360')?.addEventListener('click', () => {
-        if (!STATE.isGenerating) generate360Set();
-      });
-
-      // 對比參考圖
+      document.getElementById('btn-generate-single')?.addEventListener('click', () => { if (!STATE.isGenerating) generateCurrentView(false); });
+      document.getElementById('btn-generate-360')?.addEventListener('click', () => { if (!STATE.isGenerating) generate360Set(); });
       document.getElementById('btn-compare-ref')?.addEventListener('click', async () => {
         if (STATE.history.length >= 2) {
           STATE.compareRefActive = !STATE.compareRefActive;
           showStageImage(STATE.history[STATE.compareRefActive ? 1 : 0].url);
-          showToast(STATE.compareRefActive ? '已切換上一張紀錄對比' : '已返回最新影像');
         } else {
-          showStageImage(await renderFallbackStudioImage(getActiveAngle()));
-          showToast('已重新顯示基準預覽');
+          await refreshCanvasView();
         }
       });
-
-      // 下載 PNG
       document.getElementById('btn-export')?.addEventListener('click', () => {
         if (!STATE.currentDisplayUrl) return;
         const a = document.createElement('a');
         a.href = STATE.currentDisplayUrl;
-        a.download = `ATELIER_3D_${getActiveOutfit().id}_${STATE.cup}.png`;
+        a.download = `ATELIER_3D_${getActiveOutfit().id}_Y${STATE.yaw}_P${STATE.pitch}.png`;
         a.click();
-        showToast('已下載 PNG 圖片！');
       });
 
-      // 身材預設與滑桿
       document.querySelectorAll('.preset-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', async () => {
           const p = PRESETS[btn.dataset.preset];
           if (!p) return;
-          STATE.preset = btn.dataset.preset;
           Object.assign(STATE, p);
           document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('chip-active', b === btn));
           document.querySelectorAll('.cup-btn').forEach(b => b.classList.toggle('chip-active', b.dataset.cup === STATE.cup));
           ['height', 'bust', 'waist', 'hips', 'fullness'].forEach(k => {
-            const sl = document.getElementById(`slider-${k}`);
-            const vl = document.getElementById(`val-${k}`);
-            if (sl) sl.value = STATE[k];
-            if (vl) vl.textContent = `${STATE[k]}${k === 'fullness' ? '%' : ' cm'}`;
+            document.getElementById(`slider-${k}`).value = STATE[k];
+            document.getElementById(`val-${k}`).textContent = `${STATE[k]}${k === 'fullness' ? '%' : ' cm'}`;
           });
           updateHUD();
-          showToast(`已套用「${btn.textContent}」體型預設`);
+          await refreshCanvasView(true);
         });
       });
 
@@ -1703,53 +1826,32 @@
       });
 
       ['height', 'bust', 'waist', 'hips', 'fullness'].forEach(k => {
-        document.getElementById(`slider-${k}`)?.addEventListener('input', e => {
+        document.getElementById(`slider-${k}`)?.addEventListener('input', async e => {
           STATE[k] = Number(e.target.value);
           document.getElementById(`val-${k}`).textContent = `${STATE[k]}${k === 'fullness' ? '%' : ' cm'}`;
           updateHUD();
+          await refreshCanvasView(true);
         });
       });
 
-      // 臉部上傳與互動裁切
       const fileInput = document.getElementById('face-file-input');
       const dropzone = document.getElementById('face-dropzone');
       const cropModal = document.getElementById('crop-modal');
       const cropCanvas = document.getElementById('crop-canvas');
-      const cropZoomSlider = document.getElementById('slider-crop-zoom');
 
       dropzone?.addEventListener('click', () => fileInput?.click());
-      dropzone?.addEventListener('dragover', e => { e.preventDefault(); dropzone.classList.add('border-blue-400'); });
-      dropzone?.addEventListener('dragleave', () => { dropzone.classList.remove('border-blue-400'); });
-      dropzone?.addEventListener('drop', e => {
-        e.preventDefault();
-        dropzone.classList.remove('border-blue-400');
-        const file = e.dataTransfer?.files?.[0];
-        if (file) openCropWithFile(file);
-      });
-      fileInput?.addEventListener('change', e => {
-        const file = e.target.files?.[0];
-        if (file) openCropWithFile(file);
-        fileInput.value = '';
-      });
-
+      fileInput?.addEventListener('change', e => { const f = e.target.files?.[0]; if (f) openCropWithFile(f); fileInput.value = ''; });
       cropCanvas?.addEventListener('pointerdown', e => { isPanningCrop = true; panStartX = e.clientX - cropX; panStartY = e.clientY - cropY; });
       window.addEventListener('pointermove', e => { if (!isPanningCrop) return; cropX = e.clientX - panStartX; cropY = e.clientY - panStartY; drawCropCanvas(); });
       window.addEventListener('pointerup', () => { isPanningCrop = false; });
+      document.getElementById('slider-crop-zoom')?.addEventListener('input', e => { cropZoom = Number(e.target.value) / 100; document.getElementById('val-crop-zoom').textContent = `${e.target.value}%`; drawCropCanvas(); });
 
-      cropZoomSlider?.addEventListener('input', e => {
-        cropZoom = Number(e.target.value) / 100;
-        document.getElementById('val-crop-zoom').textContent = `${e.target.value}%`;
-        drawCropCanvas();
-      });
-
-      const closeCrop = () => { cropModal?.classList.add('hidden'); cropModal?.classList.remove('flex'); };
+      const closeCrop = () => { cropModal?.classList.add('hidden', 'pointer-events-none'); cropModal?.classList.remove('flex'); };
       document.getElementById('btn-crop-close')?.addEventListener('click', closeCrop);
       document.getElementById('btn-crop-cancel')?.addEventListener('click', closeCrop);
-
       document.getElementById('btn-crop-confirm')?.addEventListener('click', async () => {
         if (!rawImg || !cropCanvas) return;
-        const out = document.createElement('canvas');
-        out.width = 240; out.height = 300;
+        const out = document.createElement('canvas'); out.width = 240; out.height = 300;
         const octx = out.getContext('2d');
         const cw = cropCanvas.width, ch = cropCanvas.height;
         const base = Math.max(cw / rawImg.width, ch / rawImg.height);
@@ -1757,53 +1859,56 @@
         const sx = ((cw / 2 - 82) - (cw / 2 - dw / 2 + cropX)) * (rawImg.width / dw);
         const sy = ((ch / 2 - 102) - (ch / 2 - dh / 2 + cropY)) * (rawImg.height / dh);
         octx.drawImage(rawImg, sx, sy, 164 * (rawImg.width / dw), 204 * (rawImg.height / dh), 0, 0, out.width, out.height);
-
         STATE.faceDataUrl = out.toDataURL('image/png');
+        STATE.faceLockId = computeFaceLockId(STATE.faceDataUrl);
+        STATE.faceSeed = parseInt(STATE.faceLockId.replace('FACE-', ''), 16) % 900000 + 100000;
         document.getElementById('btn-remove-face')?.classList.remove('hidden');
-        drawFacePreview();
-        closeCrop();
-        const p = await renderFallbackStudioImage(getActiveAngle());
-        STATE.angleImages[STATE.angle] = p;
-        showStageImage(p);
-        showToast('臉部照片已裁切並套用！');
+        updateFaceLockUI();
+        drawFacePreview(); closeCrop();
+        await refreshCanvasView();
+        showToast(`已鎖定臉部身分 ${STATE.faceLockId}`);
       });
-
       document.getElementById('btn-remove-face')?.addEventListener('click', async () => {
         STATE.faceDataUrl = null;
+        STATE.faceLockId = '';
+        STATE.faceSeed = 409217;
         document.getElementById('btn-remove-face')?.classList.add('hidden');
+        updateFaceLockUI();
         drawFacePreview();
-        const p = await renderFallbackStudioImage(getActiveAngle());
-        STATE.angleImages[STATE.angle] = p;
-        showStageImage(p);
-        showToast('已移除自訂臉部照片');
+        await refreshCanvasView();
       });
-
-      document.getElementById('chk-align-grid')?.addEventListener('change', e => {
-        STATE.showAlignGrid = e.target.checked;
+      document.getElementById('chk-lock-face')?.addEventListener('change', async e => {
+        STATE.lockFaceIdentity = e.target.checked;
+        updateFaceLockUI();
         drawFacePreview();
+        await refreshCanvasView();
+        showToast(STATE.lockFaceIdentity ? '已開啟同一張臉鎖定' : '已關閉同一張臉鎖定');
       });
+      document.getElementById('chk-align-grid')?.addEventListener('change', e => { STATE.showAlignGrid = e.target.checked; drawFacePreview(); });
     }
 
-    /**
-     * ============================================================================
-     * 10. 應用程式初始化
-     * ============================================================================
-     */
-    window.addEventListener('DOMContentLoaded', async () => {
-      updateProviderStatusUI();
-      renderCategories();
-      renderColors();
-      renderOutfits();
-      renderHistory();
-      drawFacePreview();
-      updateHUD();
-      syncAngleUI(0);
-      wireEvents();
+    async function init() {
+      try {
+        updateProviderStatusUI();
+        updateFaceLockUI();
+        renderCategories();
+        renderColors();
+        renderOutfits();
+        renderHistory();
+        drawFacePreview();
+        updateHUD();
+        syncCameraUI();
+        wireEvents();
+        const initialUrl = await refreshCanvasView(true);
+        pushHistory(initialUrl, `${getActiveOutfit().name} · 預設預覽`);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    }
 
-      const initialUrl = await renderFallbackStudioImage(ANGLES[0]);
-      STATE.angleImages.front = initialUrl;
-      showStageImage(initialUrl);
-      pushHistory(initialUrl, `${getActiveOutfit().name} · 預設預覽`);
+    window.init = init;
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
     });
   </script>
 </body>
